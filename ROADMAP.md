@@ -4,7 +4,7 @@
 layout, folder READMEs, keybinding rules, roadmap format, and
 `tools/idol-check`.
 
-- **Current version:** `1.5.0` (branch `dev`)
+- **Current version:** `1.5.1` (branch `dev`)
 - **Progress:** 3 of 4 phases done. PH04 adds separate phase and plan IDs.
 - **Versioning:** `VERSION` is the version of the standard; minor adds to
   or changes the standard, patch fixes wording or `tools/idol-check`
@@ -54,6 +54,15 @@ layout, folder READMEs, keybinding rules, roadmap format, and
 
 Version 1.5.0 defines confirmation and cancellation by the opening key
 for the compositor's one-handed chord composer.
+
+## Playpen update
+
+Version 1.5.1 renames `sandbox/` to `playpen/` (`playpen/README-playpen`)
+and makes `playpen/` required in every repository with code. Compiled
+playpen demos keep runnable binaries in `playpen/` while tracking only
+source in Git (build artifacts are gitignored and removed by `make clean`).
+`tools/idol-check` enforces `playpen/`, flags legacy `sandbox/`, and
+rejects ELF binaries tracked by Git under `playpen/`.
 
 ## How a milestone is done
 

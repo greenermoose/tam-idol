@@ -21,8 +21,9 @@ if [ "${1:-}" = --list ]; then
 	echo "  work/WHATNOW"
 	echo "  no docs/ai directory; old records in work/history"
 	echo "  with reference clones: ideas/sources, tools/pull-references"
-	echo "  with code: Makefile, src/, tests/"
-	echo "  with sandbox/: sandbox/README-sandbox"
+	echo "  with code: Makefile, src/, tests/, playpen/"
+	echo "  with playpen/: playpen/README-playpen (no tracked compiled binaries)"
+	echo "  no sandbox/ directory; renamed to playpen/"
 	echo "  with keybindings: keys/keybindings.md (and keys/README-keys) links to tam-idol's keys/keybindings.md"
 	echo "  ROADMAP.md: Phase PHxx headings with existing plans/Pxx-<name>.md links"
 	echo "  branch: dev"
@@ -93,14 +94,31 @@ for repo in "$@"; do
 			gap "$r differs from tam-idol's above '$marker'"
 		fi
 	done
-	if [ -d "$repo/sandbox" ]; then
-		r="sandbox/README-sandbox"
+	[ ! -d "$repo/sandbox" ] || gap "has a sandbox/ directory; rename to playpen/"
+	if [ -d "$repo/playpen" ]; then
+		r="playpen/README-playpen"
 		if [ ! -f "$repo/$r" ]; then
 			gap "missing $r"
 		elif ! grep -q "^$marker\$" "$repo/$r"; then
 			gap "$r has no '$marker' section"
 		elif [ "$(standard "$repo/$r")" != "$(standard "$idol/$r")" ]; then
 			gap "$r differs from tam-idol's above '$marker'"
+		fi
+		if [ -d "$repo/.git" ]; then
+			tracked_bins=$(git -C "$repo" ls-files -- playpen/ | while IFS= read -r pf; do
+				[ -f "$repo/$pf" ] || continue
+				magic=$(od -An -tx1 -N4 "$repo/$pf" 2>/dev/null | tr -d ' \n')
+				[ "$magic" = "7f454c46" ] && printf '%s\n' "$pf"
+			done)
+			if [ -n "$tracked_bins" ]; then
+				old_ifs=$IFS
+				IFS='
+'
+				for pf in $tracked_bins; do
+					gap "$pf is a tracked compiled binary; track source only and gitignore build artifacts"
+				done
+				IFS=$old_ifs
+			fi
 		fi
 	fi
 	[ -f "$repo/work/WHATNOW" ] || gap "missing work/WHATNOW"
@@ -136,6 +154,7 @@ for repo in "$@"; do
 		[ -f "$repo/Makefile" ] || gap "has src/ but no Makefile"
 		[ -d "$repo/src" ] || gap "has a Makefile but no src/"
 		[ -d "$repo/tests" ] || gap "has code but no tests/"
+		[ -d "$repo/playpen" ] || gap "has code but no playpen/"
 	fi
 
 	if [ -d "$repo/.git" ] &&

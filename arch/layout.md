@@ -37,9 +37,14 @@ work/ cutover live in work/history/, read-only and not indexed.
                     uninstall, clean; PREFIX defaults to $HOME/.local
     src/            the source
     tests/          what make test runs
+    playpen/        fun ways to test and play with the program
+                    (with playpen/README-playpen; compiled binaries are
+                    built locally and gitignored, never tracked in Git)
 
-`include/`, `tools/`, and `sandbox/` are added when the project needs them.
-When `sandbox/` exists, it has `sandbox/README-sandbox`.
+`include/` and `tools/` are added when the project needs them. When
+`playpen/` exists, it has `playpen/README-playpen`, and compiled demo
+binaries are kept out of Git via `.gitignore`. Legacy `sandbox/`
+directories are renamed to `playpen/`.
 
 ## Shared keybinding standard
 

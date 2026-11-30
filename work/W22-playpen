@@ -1,0 +1,48 @@
+W22 RENAME SANDBOX TO PLAYPEN
+
+Date: 2026-11-30
+AI harness: Antigravity CLI 1.5.20
+AI model: Gemini 4 Neon (Medium)
+Commits: the commit that adds this record
+Transcript: Retained privately by the author.
+
+
+GUIDANCE
+
+  Fred: "For tam-idol version 1.5.1, change the name of the sandbox/
+  folder to playpen/. This is a place where fun ways to test out and
+  play with each Tamlinux program are kept. In the playpen/ there
+  should be binaries that I can run, but only the source code for
+  compiled binaries should be tracked in git, not the build artifacts.
+  But I should be able to go to the playpen/ of any repo and find fun
+  things to do that will allow me to see and test the capabilities of
+  that repo."
+  Confirmed: playpen/ is required in every repository with code,
+  tools/idol-check flags legacy sandbox/ as a gap, and this change
+  updates tam-idol only (other repos catch up when next worked on).
+
+
+DONE
+
+  - Replaced sandbox/README-sandbox with playpen/README-playpen.
+  - Updated README and arch/layout.md so playpen/ is required in code
+    repositories and compiled binaries are built locally, gitignored,
+    and never tracked in Git.
+  - Updated tools/idol-check to require playpen/ in code repos, check
+    playpen/README-playpen, flag legacy sandbox/, and detect ELF
+    binaries tracked by Git under playpen/.
+  - Bumped VERSION to 1.5.1 and recorded the change in ROADMAP.md.
+  - Verified tools/idol-check on tam-idol, temporary fixtures, and a
+    read-only spot-check against tam-atom.
+
+
+FAILED
+
+  - Nothing.
+
+
+HANDOFF
+
+  - Sibling repositories rename sandbox/ to playpen/ (with
+    playpen/README-playpen) and gitignore compiled playpen binaries
+    when they are next worked on.
