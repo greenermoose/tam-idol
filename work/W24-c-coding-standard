@@ -1,0 +1,41 @@
+W24 C CODING STANDARD
+
+Date: 2026-12-06
+AI harness: Codex CLI 0.174.0; Antigravity CLI (agy) 1.5.25
+AI model: gpt-6.2-sol; gemini-4-neon-medium
+Commits: the commit that adds this record
+Transcript: Retained privately by the author.
+
+
+GUIDANCE
+
+  Fred:
+  "Create a Tamlinux C coding standard in tam-idol/arch/."
+
+  Fred:
+  "/plan Investigate the codex session that was adding the C coding
+  standard to tam-idol. It ran out of tokens before it could finish.
+  Take over the work claim and finish the work."
+
+
+DONE
+
+  - Added the shared C17 standard and indexed it in the README.
+    Matched the compiler baseline used by the native components and
+    kept local formatting for existing files.
+  - Bumped VERSION to 1.7.0 and updated ROADMAP.md.
+  - Checked the example's success and invalid-input paths, ran
+    tools/idol-check, and checked public provenance hygiene.
+  - Antigravity took over the work claim after Codex hit its usage
+    limit, re-verified the edits, and committed the result.
+
+
+FAILED
+
+  - The Codex session hit its usage limit right after running its
+    checks, before committing or updating the provenance records.
+
+
+HANDOFF
+
+  - Use arch/c-coding-standard.md when writing or changing first-party C.

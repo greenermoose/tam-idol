@@ -3,13 +3,14 @@ WHATNOW
 What tam-idol is doing now and what comes next. Read this first; revise
 it at the end of every session (work/README-work).
 
-Updated: 2026-12-06, with W23
+Updated: 2026-12-06, with W24
 
 
 STATE
 
-  Version 1.6.0 on dev includes the shared LuaJIT module standard in
-  arch/lua-modules.md, indexed in the README (W23).
+  Version 1.7.0 on dev adds the shared C coding standard in
+  arch/c-coding-standard.md (W24). The README indexes it and the
+  LuaJIT module standard added in 1.6.0 (W23).
 
   Version 1.5.1 renamed sandbox/ to playpen/ (playpen/README-playpen),
   made playpen/ required in every repository with code, and taught

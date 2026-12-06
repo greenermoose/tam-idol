@@ -32,3 +32,5 @@ IN THIS REPOSITORY
   principles.md   why the standard is the way it is
   layout.md       the standard set, with the reason for each entry;
                   tools/idol-check checks a repository against it
+  c-coding-standard.md  the shared standard for first-party C
+  lua-modules.md        the shared LuaJIT module standard
