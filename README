@@ -10,7 +10,7 @@ tam-idol has no program in it. Its version (VERSION) is the version of
 the standard, and each repository's README says which version it
 follows, for example:
 
-  Follows the tam-idol 1.5.1 standard.
+  Follows the tam-idol 1.6.0 standard.
 
 tools/idol-check reports what a repository is missing.
 
@@ -68,6 +68,14 @@ KEYBINDINGS
   actions, and console fallbacks. Each program documents its own
   bindings in keys/keybindings.md (with keys/README-keys) and links to
   the standard there.
+
+
+CODING STANDARDS
+
+  arch/lua-modules.md is the shared Tamlinux LuaJIT module standard.
+  Follow it when writing or rewriting Lua modules and standalone Lua
+  scripts for tests, builds, and tools. It covers module interfaces,
+  imports, runtime compatibility, and how launchers find modules.
 
 
 THE PROCEDURES
@@ -153,7 +161,7 @@ BRINGING A REPOSITORY UP TO STANDARD
 
 WHERE THINGS ARE
 
-  arch/            why the standard is the way it is, and its layout
+  arch/            the layout, roadmap format, and LuaJIT module standard
   bugs/            defects in the standard or in idol-check
   ideas/           conventions of other projects we learn from
   keys/            the keybinding standard for all Tamlinux programs

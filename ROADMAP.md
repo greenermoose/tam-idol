@@ -1,10 +1,10 @@
 # tam-idol roadmap
 
 `tam-idol` is the exemplar Tamlinux repository defining the standard
-layout, folder READMEs, keybinding rules, roadmap format, and
+layout, folder READMEs, keybinding rules, coding standards, roadmap format, and
 `tools/idol-check`.
 
-- **Current version:** `1.5.1` (branch `dev`)
+- **Current version:** `1.6.0` (branch `dev`)
 - **Progress:** 3 of 4 phases done. PH04 adds separate phase and plan IDs.
 - **Versioning:** `VERSION` is the version of the standard; minor adds to
   or changes the standard, patch fixes wording or `tools/idol-check`
@@ -63,6 +63,11 @@ playpen demos keep runnable binaries in `playpen/` while tracking only
 source in Git (build artifacts are gitignored and removed by `make clean`).
 `tools/idol-check` enforces `playpen/`, flags legacy `sandbox/`, and
 rejects ELF binaries tracked by Git under `playpen/`.
+
+## Coding standards
+
+Version 1.6.0 adds a Coding Standards section to the README and includes
+the [Tamlinux LuaJIT module standard](arch/lua-modules.md).
 
 ## How a milestone is done
 

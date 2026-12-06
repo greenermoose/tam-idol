@@ -3,22 +3,25 @@ WHATNOW
 What tam-idol is doing now and what comes next. Read this first; revise
 it at the end of every session (work/README-work).
 
-Updated: 2026-11-30, with W22
+Updated: 2026-12-06, with W23
 
 
 STATE
 
-  Version 1.5.1 renames sandbox/ to playpen/ (playpen/README-playpen),
-  makes playpen/ required in every repository with code, and teaches
+  Version 1.6.0 on dev includes the shared LuaJIT module standard in
+  arch/lua-modules.md, indexed in the README (W23).
+
+  Version 1.5.1 renamed sandbox/ to playpen/ (playpen/README-playpen),
+  made playpen/ required in every repository with code, and taught
   tools/idol-check to flag legacy sandbox/ and ELF binaries tracked in
   Git under playpen/ (W22).
 
   Version 1.5.0 defined how the compositor confirms and cancels
   one-handed chords in the keybinding standard (W21).
 
-  Version 1.5.1 on branch dev (1.0.0 tagged 1.0.0 / v1.0.0 on Fred's
-  word). The standard is written down: README has the standard set and the
-  procedures, arch/layout.md the list that tools/idol-check checks,
+  Version 1.0.0 was tagged 1.0.0 / v1.0.0 on Fred's word. The README
+  has the standard set and procedures, arch/layout.md the list that
+  tools/idol-check checks,
   arch/roadmap.md the ROADMAP.md standard (W19), and
   each README-<folder> the text that every repository copies above its
   IN THIS REPOSITORY section.

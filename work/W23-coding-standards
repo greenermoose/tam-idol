@@ -1,0 +1,33 @@
+W23 CODING STANDARDS
+
+Date: 2026-12-06
+AI harness: Codex CLI 0.174.0
+AI model: gpt-6.2-sol
+Commits: the commit that adds this record
+Transcript: Retained privately by the author.
+
+
+GUIDANCE
+
+  Fred: "Add a coding standards section to tam-idol and write up and
+  include the Tamlinux LuaJIT module standard in it."
+
+
+DONE
+
+  - Added Coding Standards to the README and documented the shared
+    LuaJIT module standard in arch/lua-modules.md.
+  - Bumped VERSION to 1.6.0 and recorded the change in ROADMAP.md.
+  - Ran the LuaJIT example from two working directories and verified
+    that it rejects a relative module root. Ran tools/idol-check.
+
+
+FAILED
+
+  - Nothing.
+
+
+HANDOFF
+
+  - Use arch/lua-modules.md when writing or rewriting Lua modules and
+    standalone Lua scripts in Tamlinux repositories.
