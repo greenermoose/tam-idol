@@ -1,0 +1,55 @@
+W25 MAKE SCRIPT STANDARD
+
+Date: 2026-12-06
+AI harness: Antigravity CLI (agy) 1.5.25
+AI model: gemini-4-neon-medium
+Commits: the commit that adds this record
+Transcript: Retained privately by the author.
+
+
+GUIDANCE
+
+  Fred:
+  "/plan Add a make script standard to tam-idol that scripts track how
+  much time they take and report their progress so users know what is
+  happening and at the conclusion of a make a report of how much time
+  each stage took is shown. This report can be turned on or off with a
+  flag, but is on by default. The purpose is to enable a human developer
+  to stay well informed of what is going on and how long things are
+  taking to make each target in each repo."
+
+  Fred:
+  "Why #2? Why not a lua script?"
+  "We want to record how much time the script took, not including wait
+  time for approval to proceed. Make sure that is clear. I don't need ot
+  know how long it took including the wait time for a human to approve a
+  step; I need to know how long the scripts ran."
+
+
+DONE
+
+  - Added the shared Make script standard in arch/make-standard.md and a
+    self-contained LuaJIT 2.1 helper in tools/make-timer.lua following
+    arch/lua-modules.md (LUAJIT ?= luajit, zero external dependencies).
+  - Defined TIMING ?= 1 (on by default), plain-text live progress lines,
+    concluding per-stage timing report (including on failure), nested
+    make propagation, parallel-safe O_APPEND ledgering, and strict
+    exclusion of human approval wait time (both between stages via
+    active-interval merging and inside stages via make-timer.lua wait).
+  - Indexed arch/make-standard.md and tools/make-timer.lua in README and
+    arch/README-arch, bumped VERSION to 1.8.0, and updated ROADMAP.md.
+  - Verified tools/make-timer.lua syntax and end-to-end Make scenarios
+    (default, inter-stage wait, in-stage wait, TIMING=0, nested make,
+    parallel -j2, failure exit code, and clean), ran tools/idol-check,
+    and checked 76-column limits and public provenance hygiene.
+
+
+FAILED
+
+  - Nothing.
+
+
+HANDOFF
+
+  - Use arch/make-standard.md and tools/make-timer.lua when updating or
+    creating Makefiles in Tamlinux repositories.

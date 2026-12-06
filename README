@@ -10,7 +10,7 @@ tam-idol has no program in it. Its version (VERSION) is the version of
 the standard, and each repository's README says which version it
 follows, for example:
 
-  Follows the tam-idol 1.7.0 standard.
+  Follows the tam-idol 1.8.0 standard.
 
 tools/idol-check reports what a repository is missing.
 
@@ -80,6 +80,12 @@ CODING STANDARDS
   Follow it when writing or rewriting Lua modules and standalone Lua
   scripts for tests, builds, and tools. It covers module interfaces,
   imports, runtime compatibility, and how launchers find modules.
+
+  arch/make-standard.md is the shared Tamlinux Make script standard.
+  Follow it in every repository with a Makefile so targets report live
+  progress and print a concluding per-stage script timing report (on by
+  default, controlled by TIMING ?= 1, excluding human approval wait
+  time). tools/make-timer.lua is the copyable LuaJIT helper.
 
 
 THE PROCEDURES
@@ -173,7 +179,7 @@ WHERE THINGS ARE
   reviews/         reviews of the standard
   work/            WHATNOW (read it first) and the work records
   playpen/         the standard README-playpen template
-  tools/           idol-check and pull-references
+  tools/           idol-check, pull-references, and make-timer.lua
   ROADMAP.md       versions of the standard and the repositories to do
   UPSTREAM.md      code taken from other projects (none)
   AI-BLAME.md      how AI work is recorded here

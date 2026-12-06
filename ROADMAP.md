@@ -4,7 +4,7 @@
 layout, folder READMEs, keybinding rules, coding standards, roadmap format, and
 `tools/idol-check`.
 
-- **Current version:** `1.7.0` (branch `dev`)
+- **Current version:** `1.8.0` (branch `dev`)
 - **Progress:** 3 of 4 phases done. PH04 adds separate phase and plan IDs.
 - **Versioning:** `VERSION` is the version of the standard; minor adds to
   or changes the standard, patch fixes wording or `tools/idol-check`
@@ -70,6 +70,11 @@ Version 1.6.0 adds a Coding Standards section to the README and includes
 the [Tamlinux LuaJIT module standard](arch/lua-modules.md).
 
 Version 1.7.0 adds the [Tamlinux C coding standard](arch/c-coding-standard.md).
+
+Version 1.8.0 adds the [Tamlinux Make script standard](arch/make-standard.md)
+and the copyable LuaJIT helper `tools/make-timer.lua`, requiring live
+progress output and a concluding per-stage script timing report
+(`TIMING ?= 1` by default, excluding human approval wait time).
 
 ## How a milestone is done
 

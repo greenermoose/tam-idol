@@ -3,14 +3,21 @@ WHATNOW
 What tam-idol is doing now and what comes next. Read this first; revise
 it at the end of every session (work/README-work).
 
-Updated: 2026-12-06, with W24
+Updated: 2026-12-06, with W25
 
 
 STATE
 
-  Version 1.7.0 on dev adds the shared C coding standard in
-  arch/c-coding-standard.md (W24). The README indexes it and the
-  LuaJIT module standard added in 1.6.0 (W23).
+  Version 1.8.0 on dev adds the shared Make script standard in
+  arch/make-standard.md and the copyable LuaJIT helper
+  tools/make-timer.lua (W25). Targets report live progress and print a
+  concluding per-stage script timing report (TIMING ?= 1 by default),
+  measuring script execution time only and excluding human approval wait
+  time.
+
+  Version 1.7.0 on dev added the shared C coding standard in
+  arch/c-coding-standard.md (W24). The README indexes it, the Make
+  script standard, and the LuaJIT module standard added in 1.6.0 (W23).
 
   Version 1.5.1 renamed sandbox/ to playpen/ (playpen/README-playpen),
   made playpen/ required in every repository with code, and taught
