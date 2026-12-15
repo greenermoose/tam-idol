@@ -5,7 +5,7 @@ layout, folder READMEs, keybinding rules, coding standards, roadmap format, and
 `tools/idol-check`.
 
 - **Current version:** `1.8.0` (branch `dev`)
-- **Progress:** 3 of 4 phases done. PH04 adds separate phase and plan IDs.
+- **Progress:** All 4 phases done. Later versions are described below the phases.
 - **Versioning:** `VERSION` is the version of the standard; minor adds to
   or changes the standard, patch fixes wording or `tools/idol-check`
   without changing what a repository must have.
@@ -17,7 +17,7 @@ layout, folder READMEs, keybinding rules, coding standards, roadmap format, and
 | **PH01** | 0.1.0–1.0.0 | Write down the standard and bring every Tamlinux repository up to it | [P01-standard.md](plans/P01-standard.md) | Done (2026-11-20) |
 | **PH02** | 1.1.0–1.2.1 | Add optional `sandbox/` folder and shared `keys/keybindings.md` standard | [P02-sandbox-and-keybindings.md](plans/P02-sandbox-and-keybindings.md) | Done (2026-11-25) |
 | **PH03** | 1.3.0 | Standardize `ROADMAP.md` format, enforce in `idol-check`, and roll out across all repos | [P03-roadmap-standard.md](plans/P03-roadmap-standard.md) | Done (2026-11-26) |
-| **PH04** | 1.4.0 | Separate phase and plan IDs while supporting legacy roadmaps | [P04-phase-identifiers.md](plans/P04-phase-identifiers.md) | In progress |
+| **PH04** | 1.4.0 | Separate phase and plan IDs while supporting legacy roadmaps | [P04-phase-identifiers.md](plans/P04-phase-identifiers.md) | Done |
 
 ## Phases and milestones
 
@@ -48,7 +48,7 @@ layout, folder READMEs, keybinding rules, coding standards, roadmap format, and
 
 | Version | Milestone | Status |
 | --- | --- | --- |
-| **1.4.0** | Specify PHxx phase order and stable Pxx plan IDs, teach `idol-check` both formats, and migrate tam-idol and tamlinux | In progress |
+| **1.4.0** | Specify PHxx phase order and stable Pxx plan IDs, teach `idol-check` both formats, and migrate tam-idol and tamlinux | Done |
 
 ## Keybinding updates
 

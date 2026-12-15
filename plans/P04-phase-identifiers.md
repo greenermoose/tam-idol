@@ -2,7 +2,8 @@
 
 **Phase:** PH04
 
-**Status:** In progress for 1.4.0.
+**Status:** Done in 1.4.0. `idol-check` accepts both formats and passes on
+repositories that use each.
 
 ## Goal
 
