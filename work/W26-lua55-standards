@@ -1,0 +1,39 @@
+W26 UPDATE LUA MODULE AND MAKE SCRIPT STANDARDS TO LUA 5.5
+
+Date: 2026-12-16
+AI harness: Antigravity 1.5.32
+AI model: gemini-4-neon
+Commits: the commit that adds this record
+Transcript: Retained privately by the author.
+
+
+GUIDANCE
+
+  Port tam-idol's make-timer.lua helper and Lua/Make architecture
+  standards from LuaJIT 2.1 to Lua 5.5 so one source runs unchanged
+  under stock lua 5.5.1 (with ffi/bit modules) and tam-moon.
+
+
+DONE
+
+  - Updated tools/make-timer.lua shebang and usage comments from luajit
+    to lua (LUA ?= lua remains the default runner; sub-millisecond
+    startup difference keeps stock lua practical).
+  - Updated arch/lua-modules.md to target Lua 5.5 with one source for
+    stock lua and tam-moon, caller-selected runner, LUA ?= lua in
+    Makefiles, and the Lua 5.5 reference manual link.
+  - Updated arch/make-standard.md to reference Lua 5.5 and LUA ?= lua.
+  - Rollback revision: 1c9fcc1.
+
+
+VERIFIED
+
+  - Out-of-checkout parity for tools/make-timer.lua (session/run,
+    TIMING=0, TIMING=1 summary table, nested wait, exit 7 propagation)
+    matched byte-for-byte across stock lua 5.5.1 (with LUA_CPATH_5_5),
+    tam-moon 0.7.0, and the pre-port luajit baseline.
+  - compare-script on tools/make-timer.lua wait /usr/bin/true:
+    lua median 4.027 ms vs tam-moon median 3.273 ms (5/6, <1 ms delta;
+    keep lua per tam-moon R11).
+  - find-51-habits: 0 sure hits.
+  - idol-check: passes (tam-idol 1.8.0 standard).

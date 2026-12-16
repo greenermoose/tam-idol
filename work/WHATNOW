@@ -3,10 +3,15 @@ WHATNOW
 What tam-idol is doing now and what comes next. Read this first; revise
 it at the end of every session (work/README-work).
 
-Updated: 2026-12-06, with W25
+Updated: 2026-12-16, with W26
 
 
 STATE
+
+  W26 on dev updated tools/make-timer.lua, arch/lua-modules.md, and
+  arch/make-standard.md from LuaJIT 2.1 to Lua 5.5 (LUA ?= lua, single
+  source for stock lua 5.5.1 and tam-moon; rollback 1c9fcc1). Verified
+  out-of-checkout parity under both runners against the luajit baseline.
 
   Version 1.8.0 on dev adds the shared Make script standard in
   arch/make-standard.md and the copyable LuaJIT helper

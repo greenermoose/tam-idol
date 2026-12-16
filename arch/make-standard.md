@@ -119,18 +119,18 @@ Rules for the concluding report:
 
 ## Reference helper and Makefile wiring
 
-`tam-idol` provides a self-contained LuaJIT 2.1 helper in
+`tam-idol` provides a self-contained Lua 5.5 helper in
 `tools/make-timer.lua` (following `arch/lua-modules.md`, with zero
-external module dependencies). Copy `tools/make-timer.lua` into a
-repository's `tools/` directory and wire the `Makefile` using
-`LUAJIT ?= luajit`:
+external Lua module dependencies beyond `ffi`/`bit`). Copy
+`tools/make-timer.lua` into a repository's `tools/` directory and wire
+the `Makefile` using `LUA ?= lua`:
 
 ```makefile
-LUAJIT ?= luajit
+LUA ?= lua
 TIMING ?= 1
 export TIMING
 
-MAKE_TIMER  := $(if $(wildcard $(CURDIR)/tools/make-timer.lua),$(LUAJIT) $(CURDIR)/tools/make-timer.lua,)
+MAKE_TIMER  := $(if $(wildcard $(CURDIR)/tools/make-timer.lua),$(LUA) $(CURDIR)/tools/make-timer.lua,)
 RUN_SESSION  = $(if $(MAKE_TIMER),$(MAKE_TIMER) session,)
 RUN_STAGE    = $(if $(MAKE_TIMER),$(MAKE_TIMER) run,sh -c 'shift; exec "$$@"' _)
 
@@ -159,7 +159,7 @@ _clean:
 Prefixing the session recipe with `+` preserves the GNU Make jobserver
 across recursive `$(MAKE)` calls under `make -j`.
 
-A repository that already has its own timing helper (such as a LuaJIT
+A repository that already has its own timing helper (such as a Lua 5.5
 helper in `tools/`) may keep it as long as it honors the same contract:
 `TIMING ?= 1`, live progress lines, exclusion of human approval wait
 time, nested-make propagation, failure reporting, and the concluding
