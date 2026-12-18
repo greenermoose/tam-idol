@@ -1,0 +1,35 @@
+W28 ECOSYSTEM-WIDE TAM-IDOL 1.8.1 ROLLOUT
+
+Date: 2026-12-18
+AI harness: Antigravity 1.6.0
+AI model: Gemini 4 Neon
+Commits: the commit that adds this record
+Transcript: Retained privately by the author.
+
+
+GUIDANCE
+
+  Record completion of the tam-idol 1.8.1 rollout across all 25 public
+  Tamlinux repositories on branch dev.
+
+
+DONE
+
+  - Brought all 25 public Tamlinux repositories up to tam-idol 1.8.1:
+    libtam, tam-alot, tam-atom, tam-bud, tam-clam, tam-clif, tam-dump,
+    tam-edit, tam-file, tam-glot, tam-grid, tam-hide, tam-idol,
+    tam-keys, tam-knox, tam-last, tamlinux, tam-math, tam-moon,
+    tam-pane, tam-ring, tam-stem, tam-twig, tam-view, tam-zest.
+  - Migrated all legacy 1.3.0 roadmaps to PHxx/Pxx, renamed non-standard
+    plan/bug/review records, synced folder README preambles, and wired
+    tools/make-timer.lua + TIMING ?= 1 in all 23 repositories with
+    Makefiles.
+  - Updated ROADMAP.md and work/WHATNOW to record the rollout.
+
+
+VERIFIED
+
+  - tools/idol-check passes on all 25 public repositories (25/25 report
+    "follows the tam-idol 1.8.1 standard").
+  - Every public repository README declares "Follows the tam-idol 1.8.1
+    standard".

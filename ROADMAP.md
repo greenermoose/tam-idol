@@ -81,7 +81,8 @@ fallback to `tools/make-timer.lua` so stock `lua` works out of the box
 on development workstations, teaches `tools/idol-check` to enforce
 `TIMING` in Makefiles while allowing retired GitHub plan links and
 `knowledge/` corpus repositories, and updates stale LuaJIT wording in
-`README`.
+`README`. All 25 public Tamlinux repositories were brought up to 1.8.1
+on `dev` (2026-12-18).
 
 ## How a milestone is done
 

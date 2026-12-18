@@ -3,10 +3,16 @@ WHATNOW
 What tam-idol is doing now and what comes next. Read this first; revise
 it at the end of every session (work/README-work).
 
-Updated: 2026-12-18, with W27
+Updated: 2026-12-18, with W28
 
 
 STATE
+
+  W28 recorded the completed 1.8.1 rollout across all 25 public Tamlinux
+  repositories on dev (2026-12-18): every repo passes tools/idol-check,
+  declares "Follows the tam-idol 1.8.1 standard" in README, uses PHxx /
+  Pxx roadmaps, and (for all 23 repos with Makefiles) wires
+  tools/make-timer.lua with TIMING ?= 1.
 
   Version 1.8.1 on dev adds the $HOME/.local/lib/lua/5.5/?.so cpath
   fallback to tools/make-timer.lua so stock lua works out of the box
