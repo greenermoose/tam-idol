@@ -10,6 +10,11 @@
 -- Lua module standard (arch/lua-modules.md). Measures script run time
 -- only, excluding human approval and interactive wait time.
 
+local home = os.getenv("HOME")
+if home and home ~= "" then
+    package.cpath = package.cpath .. ";" .. home .. "/.local/lib/lua/5.5/?.so"
+end
+
 local bit = require("bit")
 local ffi = require("ffi")
 

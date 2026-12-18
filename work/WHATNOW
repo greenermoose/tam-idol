@@ -3,10 +3,17 @@ WHATNOW
 What tam-idol is doing now and what comes next. Read this first; revise
 it at the end of every session (work/README-work).
 
-Updated: 2026-12-16, with W26
+Updated: 2026-12-18, with W27
 
 
 STATE
+
+  Version 1.8.1 on dev adds the $HOME/.local/lib/lua/5.5/?.so cpath
+  fallback to tools/make-timer.lua so stock lua works out of the box
+  on dev workstations, teaches tools/idol-check and arch/layout.md to
+  enforce TIMING in Makefiles while allowing retired GitHub plan links
+  and knowledge/ corpus repos, and updates stale LuaJIT wording in
+  README (W27).
 
   W26 on dev updated tools/make-timer.lua, arch/lua-modules.md, and
   arch/make-standard.md from LuaJIT 2.1 to Lua 5.5 (LUA ?= lua, single

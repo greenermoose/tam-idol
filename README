@@ -10,7 +10,7 @@ tam-idol has no program in it. Its version (VERSION) is the version of
 the standard, and each repository's README says which version it
 follows, for example:
 
-  Follows the tam-idol 1.8.0 standard.
+  Follows the tam-idol 1.8.1 standard.
 
 tools/idol-check reports what a repository is missing.
 
@@ -76,7 +76,7 @@ CODING STANDARDS
   It covers C17, module interfaces, resource ownership, buffer handling,
   and verification.
 
-  arch/lua-modules.md is the shared Tamlinux LuaJIT module standard.
+  arch/lua-modules.md is the shared Tamlinux Lua 5.5 module standard.
   Follow it when writing or rewriting Lua modules and standalone Lua
   scripts for tests, builds, and tools. It covers module interfaces,
   imports, runtime compatibility, and how launchers find modules.
@@ -85,7 +85,7 @@ CODING STANDARDS
   Follow it in every repository with a Makefile so targets report live
   progress and print a concluding per-stage script timing report (on by
   default, controlled by TIMING ?= 1, excluding human approval wait
-  time). tools/make-timer.lua is the copyable LuaJIT helper.
+  time). tools/make-timer.lua is the copyable Lua 5.5 helper.
 
 
 THE PROCEDURES

@@ -1,0 +1,40 @@
+W27 TAM-IDOL 1.8.1 STANDARD REFINEMENTS
+
+Date: 2026-12-18
+AI harness: Antigravity 1.6.0
+AI model: Gemini 4 Neon
+Commits: the commit that adds this record
+Transcript: Retained privately by the author.
+
+
+GUIDANCE
+
+  Bump tam-idol to 1.8.1 ahead of the ecosystem-wide rollout across all
+  public Tamlinux repositories: add a ~/.local/lib/lua/5.5/?.so cpath
+  fallback in tools/make-timer.lua, enforce TIMING in tools/idol-check
+  while fixing false positives on retired GitHub plan links and
+  knowledge/ corpus repositories, and update stale LuaJIT wording in
+  README.
+
+
+DONE
+
+  - Bumped VERSION to 1.8.1 and documented 1.8.1 in ROADMAP.md.
+  - Added $HOME/.local/lib/lua/5.5/?.so package.cpath fallback to
+    tools/make-timer.lua so stock lua works on dev workstations without
+    requiring LUA_CPATH_5_5.
+  - Updated tools/idol-check and arch/layout.md to enforce TIMING in
+    Makefiles, ignore https:// URLs when checking local plan paths,
+    allow Retired (in Git) and unlinked future phase headings, and
+    recognize knowledge/ corpus repositories without src/ or playpen/.
+  - Updated README example line to 1.8.1 and stale LuaJIT references
+    to Lua 5.5.
+
+
+VERIFIED
+
+  - Stock lua (no LUA_CPATH_5_5) runs tools/make-timer.lua session and
+    prints the 76-column Make Timing Summary; TIMING=0 omits durations
+    and summary; exit code propagation works.
+  - tools/idol-check passes on tam-idol (follows tam-idol 1.8.1
+    standard) and flags Makefiles missing TIMING.

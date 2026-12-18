@@ -4,7 +4,7 @@
 layout, folder READMEs, keybinding rules, coding standards, roadmap format, and
 `tools/idol-check`.
 
-- **Current version:** `1.8.0` (branch `dev`)
+- **Current version:** `1.8.1` (branch `dev`)
 - **Progress:** All 4 phases done. Later versions are described below the phases.
 - **Versioning:** `VERSION` is the version of the standard; minor adds to
   or changes the standard, patch fixes wording or `tools/idol-check`
@@ -72,9 +72,16 @@ the [Tamlinux LuaJIT module standard](arch/lua-modules.md).
 Version 1.7.0 adds the [Tamlinux C coding standard](arch/c-coding-standard.md).
 
 Version 1.8.0 adds the [Tamlinux Make script standard](arch/make-standard.md)
-and the copyable LuaJIT helper `tools/make-timer.lua`, requiring live
+and the copyable Lua 5.5 helper `tools/make-timer.lua`, requiring live
 progress output and a concluding per-stage script timing report
 (`TIMING ?= 1` by default, excluding human approval wait time).
+
+Version 1.8.1 adds the `$HOME/.local/lib/lua/5.5/?.so` `package.cpath`
+fallback to `tools/make-timer.lua` so stock `lua` works out of the box
+on development workstations, teaches `tools/idol-check` to enforce
+`TIMING` in Makefiles while allowing retired GitHub plan links and
+`knowledge/` corpus repositories, and updates stale LuaJIT wording in
+`README`.
 
 ## How a milestone is done
 

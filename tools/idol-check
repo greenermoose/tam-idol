@@ -21,7 +21,8 @@ if [ "${1:-}" = --list ]; then
 	echo "  work/WHATNOW"
 	echo "  no docs/ai directory; old records in work/history"
 	echo "  with reference clones: ideas/sources, tools/pull-references"
-	echo "  with code: Makefile, src/, tests/, playpen/"
+	echo "  with code: Makefile (with TIMING), src/, tests/, playpen/"
+	echo "  with corpus (knowledge/ + Makefile): Makefile (with TIMING), tests/"
 	echo "  with playpen/: playpen/README-playpen (no tracked compiled binaries)"
 	echo "  no sandbox/ directory; renamed to playpen/"
 	echo "  with keybindings: keys/keybindings.md (and keys/README-keys) links to tam-idol's keys/keybindings.md"
@@ -74,10 +75,12 @@ for repo in "$@"; do
 		elif grep '^### Phase ' "$rmap" | grep -Evq "^### Phase ${phase_id}:"; then
 			gap "ROADMAP.md has an invalid or mixed-format phase heading"
 		elif grep '^### Phase ' "$rmap" |
-			grep -Evq "\\(plans/${plan_id}-[a-z0-9.-]+\\.md\\)"; then
+			grep -Ev ' — Retired \(in Git\)$' |
+			grep ' — ' |
+			grep -Evq "\\((https?://[^ )]+/)?plans/${plan_id}-[a-z0-9.-]+\\.md\\)"; then
 			gap "ROADMAP.md has a phase heading without a valid plan link"
 		fi
-		for plink in $(grep -Eo 'plans/P[0-9]+-[a-z0-9.-]+\.md' "$rmap" | sort -u); do
+		for plink in $(sed -E 's#https?://[^ )]+##g' "$rmap" | grep -Eo 'plans/P[0-9]+-[a-z0-9.-]+\.md' | sort -u); do
 			[ -f "$repo/$plink" ] || gap "ROADMAP.md links missing plan $plink"
 		done
 	fi
@@ -152,9 +155,15 @@ for repo in "$@"; do
 
 	if [ -f "$repo/Makefile" ] || [ -d "$repo/src" ]; then
 		[ -f "$repo/Makefile" ] || gap "has src/ but no Makefile"
-		[ -d "$repo/src" ] || gap "has a Makefile but no src/"
+		if [ -d "$repo/src" ] || [ ! -d "$repo/knowledge" ]; then
+			[ -d "$repo/src" ] || gap "has a Makefile but no src/"
+			[ -d "$repo/playpen" ] || gap "has code but no playpen/"
+		fi
 		[ -d "$repo/tests" ] || gap "has code but no tests/"
-		[ -d "$repo/playpen" ] || gap "has code but no playpen/"
+	fi
+	if [ -f "$repo/Makefile" ] &&
+		! grep -Eq '^[[:space:]]*TIMING[[:space:]]*(\?=|:=|=)' "$repo/Makefile"; then
+		gap "Makefile does not define TIMING (tam-idol 1.8.0 Make script standard)"
 	fi
 
 	if [ -d "$repo/.git" ] &&

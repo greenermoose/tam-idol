@@ -34,8 +34,10 @@ work/ cutover live in work/history/, read-only and not indexed.
 ## Required in a repository with code
 
     Makefile        targets: all (the default), test, install,
-                    uninstall, clean; PREFIX defaults to $HOME/.local
-    src/            the source
+                    uninstall, clean; PREFIX defaults to $HOME/.local;
+                    exposes TIMING ?= 1 per arch/make-standard.md
+    src/            the source (corpus repositories with knowledge/
+                    and Makefile need tests/ but not src/ or playpen/)
     tests/          what make test runs
     playpen/        fun ways to test and play with the program
                     (with playpen/README-playpen; compiled binaries are
