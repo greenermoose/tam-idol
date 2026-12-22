@@ -84,11 +84,15 @@ on development workstations, teaches `tools/idol-check` to enforce
 `README`. All 25 public Tamlinux repositories were brought up to 1.8.1
 on `dev` (2026-12-18).
 
-## Proposed keyboard work · [P05](plans/P05-keyboard-actions.md)
+## Keyboard slices · [P05](plans/P05-keyboard-actions.md)
 
-Specify trigger, action and scope once for the checker and consumers.
-Review gesture changes against the current modifier and console rules
-before updating the standard. No version assigned to this proposal.
+Specify actions, their file format and the sequence gestures once for every
+program. Say "Do the next work slice for tam-idol" to continue.
+
+| Version | Milestone | Status |
+| --- | --- | --- |
+| **1.9.0** | Specify actions and their file format (KB07) | Planned |
+| **1.10.0** | Specify sequences and cancelling (KB12) | Planned |
 
 ## How a milestone is done
 

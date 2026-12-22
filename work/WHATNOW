@@ -3,13 +3,14 @@ WHATNOW
 What tam-idol is doing now and what comes next. Read this first; revise
 it at the end of every session (work/README-work).
 
-Updated: 2026-12-21, with W29
+Updated: 2026-12-21, with W30
 
 
 STATE
 
-  W29. P05 proposes common action names and conflict fixtures.
-  Keyboard work remains unscheduled.
+  W30 (documents only). Keyboard slices are in
+  plans/P05-keyboard-actions.md.
+  KB07 is ready.
 
   W28 recorded the completed 1.8.1 rollout across all 25 public Tamlinux
   repositories on dev (2026-12-18): every repo passes tools/idol-check,
