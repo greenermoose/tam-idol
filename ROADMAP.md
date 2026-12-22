@@ -84,6 +84,12 @@ on development workstations, teaches `tools/idol-check` to enforce
 `README`. All 25 public Tamlinux repositories were brought up to 1.8.1
 on `dev` (2026-12-18).
 
+## Proposed keyboard work · [P05](plans/P05-keyboard-actions.md)
+
+Specify trigger, action and scope once for the checker and consumers.
+Review gesture changes against the current modifier and console rules
+before updating the standard. No version assigned to this proposal.
+
 ## How a milestone is done
 
 A milestone is done when its acceptance checks in the phase plan pass and
