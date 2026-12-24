@@ -35,3 +35,4 @@ IN THIS REPOSITORY
   c-coding-standard.md  the shared standard for first-party C
   lua-modules.md        the shared LuaJIT module standard
   make-standard.md      the shared Make script progress and timing standard
+  keyboard-actions.md   the shared versioned keyboard actions file format

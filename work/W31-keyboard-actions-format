@@ -1,0 +1,48 @@
+W31 KEYBOARD ACTIONS FORMAT (KB07)
+
+Date: 2026-12-24
+AI harness: Antigravity CLI 1.6.4
+AI model: Gemini Neon (Medium)
+
+GUIDANCE
+
+  Fred: "/plan Do the next work slice for tam-idol"
+  Fred refined the plan with nine settled choices:
+  1. System folder is <prefix>/share/tamlinux/actions.d
+     (/usr/lib/tamlinux/current when packaged), not /usr/share/tamlinux.
+  2. A same-named file in $XDG_DATA_HOME/tamlinux/actions.d hides the
+     system file completely.
+  3. replace works within one file when a specific context overrides
+     its app's default (tested with tam-clif's Tab).
+  4. bind lines have canonical ID <context>.<command> and derived title;
+     multiple keys for one command merge into one entry.
+  5. The newline before a heredoc closing marker is not part of text.
+  6. More than two modifiers on a chord is a warning, not an error.
+  7. desktop chords conflict with app chords with or without Meta.
+  8. Full-line # comments only; # and quotes are literal in titles,
+     tokens and Compose sequences.
+  9. One fixture per error code (one error per file) and layered syntax
+     in expected.txt.
+
+DONE
+
+  Completed KB07 and bumped tam-idol to 1.9.0:
+  - Added arch/keyboard-actions.md with the full versioned line format,
+    paths, shadowing, contexts (including tam-clif), trigger/payload
+    rules, normalization, warnings, and 17 error codes.
+  - Updated keys/keybindings.md, keys/README-keys, arch/README-arch,
+    README, ROADMAP.md, plans/P05-keyboard-actions.md, and work/WHATNOW.
+  - Added keys/fixtures/valid/ (5 cases including layered override,
+    same-basename shadowing, tam-clif Tab replace, and 3-modifier
+    warning), keys/fixtures/invalid/ (20 one-error files covering all
+    17 error codes), and keys/fixtures/expected.txt.
+  - Verified with tools/idol-check on tam-idol (passed for 1.9.0).
+
+FAILED
+
+  Nothing.
+
+HANDOFF
+
+  KB07 is done (1.9.0). KB12 (Specify sequences and cancelling, 1.10.0)
+  is now ready in tam-idol, and KB08 (libtam) is unblocked.

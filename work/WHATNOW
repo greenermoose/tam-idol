@@ -3,14 +3,19 @@ WHATNOW
 What tam-idol is doing now and what comes next. Read this first; revise
 it at the end of every session (work/README-work).
 
-Updated: 2026-12-21, with W30
+Updated: 2026-12-24, with W31
 
 
 STATE
 
+  W31 (1.9.0, KB07 done). Specified the shared versioned keyboard
+  actions file format in arch/keyboard-actions.md and
+  keys/keybindings.md, and added valid/invalid fixtures plus
+  expected.txt in keys/fixtures/. KB12 is ready in tam-idol, and KB08
+  is unblocked in libtam.
+
   W30 (documents only). Keyboard slices are in
   plans/P05-keyboard-actions.md.
-  KB07 is ready.
 
   W28 recorded the completed 1.8.1 rollout across all 25 public Tamlinux
   repositories on dev (2026-12-18): every repo passes tools/idol-check,

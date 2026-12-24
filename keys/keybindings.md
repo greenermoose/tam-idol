@@ -379,30 +379,73 @@ supports **both** non-conflicting styles:
   for **large** increments, and `Meta+Ctrl+,`/`.`/`;`/`'` for **small**
   increments.
 
-## Binding file format (proposal)
+## Action and binding file format
 
-Every Tamlinux program that supports user rebinding can share one plain
-line-oriented syntax (implementable once in `libtam`):
+Every Tamlinux program shares one versioned, line-oriented actions file
+format parsed, checked, and written through `libtam` (`libtam-actions`).
+There are no generated copies. The complete normative specification lives
+in [arch/keyboard-actions.md](../arch/keyboard-actions.md), and shared
+valid/invalid test fixtures live in [keys/fixtures/](fixtures/expected.txt).
+
+### Terms
+
+- **Chord:** simultaneous keys, even when the one-handed composer builds
+  it one key at a time (`Meta+Alt+m`, `Ctrl+S`).
+- **Sequence:** ordered steps entered one after another (`m s`).
+- **Compose:** ordered keysyms or dead keys converted to a UTF-8 string.
+- **Macro:** an action that inserts named literal text or a template.
+
+### File locations and precedence
+
+1. System drop-ins: `<prefix>/share/tamlinux/actions.d/*.actions`
+   (`/usr/lib/tamlinux/current/share/tamlinux/actions.d/` when packaged).
+2. Local data drop-ins: `$XDG_DATA_HOME/tamlinux/actions.d/*.actions`. A
+   same-named file here hides the system file completely.
+3. User file: `$XDG_CONFIG_HOME/tamlinux/actions` (default
+   `~/.config/tamlinux/actions`).
+
+Drop-ins load in lexicographical basename order, followed by the user
+file. Overrides require explicit `replace` or `unbind`.
+
+### Syntax summary
 
 ```text
-# Comments start with #
-bind Ctrl+X cut
-bind Ctrl+C copy
-bind Ctrl+V paste
-bind Ctrl+Z undo
-bind Ctrl+Y redo
-bind Ctrl+G guidance
-bind Ctrl+U update
-bind Ctrl+Q quit
-bind Shift+Left select-char-left
-bind "Ctrl+E s" save-as
-unbind Ctrl+T
+# Tamlinux keyboard actions
+version 1
+
+action signature
+  title Signature
+  context editor
+  chord Meta+Alt+m
+  sequence m s
+  token :sig
+  text <<END
+Best wishes,
+Sam
+END
+end
+
+bind tam-clif.messages Up line-up
+bind tam-clif.messages k line-up
+bind tam-clif.compose Tab field-next replace
+unbind tam-clif.messages chord q
 ```
 
 - Canonical modifier order: `Meta+Ctrl+Alt+Shift+<Key>`.
-- Multi-key sequences are space-separated inside quotes.
-- Single-key and multi-key chords both work, so optional user-supplied
-  key maps (such as a readline compatibility file) need no special syntax.
+- An `action <id> ... end` block has one `context`, zero or more triggers
+  (`chord`, `sequence`, `compose`, `token`; zero triggers makes a
+  search-only entry), and one payload (`text`, `template`, `command`, or
+  `forward`).
+- `text <<MARKER` ... `MARKER` holds literal multiline UTF-8; the newline
+  before `MARKER` is not part of the text. Text is never executed, and
+  typed `token` triggers only expand `text` or `template` in `editor`.
+- `bind <context> <chord> <command> [replace]` is a shorthand whose ID is
+  `<context>.<command>`; multiple `bind` lines for the same context and
+  command merge into one entry with several triggers.
+- `desktop` chords conflict with application chords whether or not they
+  use `Meta`. More than two modifiers on a chord produces a warning; all
+  structural, conflict, prefix, reserved-key, and version violations are
+  errors that keep the last good action set active.
 
 ## Next steps
 

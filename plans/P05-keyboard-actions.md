@@ -1,6 +1,6 @@
 # P05 — Specify keyboard actions shared by the desktop and applications
 
-**Status** — Planned, 1.9.0 and 1.10.0. Next: KB07.
+**Status** — In progress, 1.9.0 done. Next: KB12.
 [The existing standard](../keys/keybindings.md) still governs bindings.
 
 ## Goal
@@ -31,7 +31,7 @@ next free one and keep the KB number.
 
 ### KB07 — Specify actions and their file format (1.9.0)
 
-- **Status:** todo
+- **Status:** done 2026-12-24, 1.9.0
 - **Who:** agent
 - **Needs:** none
 - **Claim:** keys/keybindings.md, arch/, tests or fixtures folder, README

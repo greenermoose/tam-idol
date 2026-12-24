@@ -4,7 +4,7 @@
 layout, folder READMEs, keybinding rules, coding standards, roadmap format, and
 `tools/idol-check`.
 
-- **Current version:** `1.8.1` (branch `dev`)
+- **Current version:** `1.9.0` (branch `dev`)
 - **Progress:** All 4 phases done. Later versions are described below the phases.
 - **Versioning:** `VERSION` is the version of the standard; minor adds to
   or changes the standard, patch fixes wording or `tools/idol-check`
@@ -91,7 +91,7 @@ program. Say "Do the next work slice for tam-idol" to continue.
 
 | Version | Milestone | Status |
 | --- | --- | --- |
-| **1.9.0** | Specify actions and their file format (KB07) | Planned |
+| **1.9.0** | Specify actions and their file format (KB07) | Done (2026-12-24) |
 | **1.10.0** | Specify sequences and cancelling (KB12) | Planned |
 
 ## How a milestone is done
