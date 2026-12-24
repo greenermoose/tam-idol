@@ -1,0 +1,51 @@
+W32 SEQUENCES AND CANCELLING (KB12)
+
+Date: 2026-12-24
+AI harness: Antigravity CLI 1.6.4
+AI model: Gemini Neon (Medium)
+
+GUIDANCE
+
+  Fred: "/plan Do the next work slice for tam-idol"
+  Fred approved the KB12 implementation plan, including the three trial
+  edge-case defaults:
+  1. Unmodified Backspace at sequence depth 0 returns to the untouched
+     composer (pluripotent or untouched building).
+  2. An unmatched key in sequence mode is consumed and stays at the
+     current prefix with next keys visible.
+  3. The opening key (Caps Lock or solo Right Alt tap) also cancels an
+     incomplete sequence alongside unmodified Escape.
+
+DONE
+
+  Completed KB12 and bumped tam-idol to 1.10.0:
+  - Updated keys/keybindings.md with the five-state composer table
+    (idle, pluripotent, building, sequence, caps_lock), naming each
+    state's next keys and way out, marking Enter/Escape/Backspace
+    sequence gestures as trial defaults until Fred's KT4, and listing
+    every rule that changes from 1.9.0 (unmodified Enter at untouched
+    composer enters sequence instead of no-op; new sequence state with
+    Escape cancel, Backspace step-up, opening-key cancel, immediate
+    leaf completion, and stay-at-prefix on unmatched keys; Caps Lock +
+    letter, solo Right Alt, held AltGr, Compose marks, menu search,
+    modified Escape, and zero timeouts unchanged).
+  - Added shared sequence gesture fixtures in
+    keys/fixtures/sequences/actions.actions and
+    keys/fixtures/sequences/cases.txt covering entry, step, unmatched
+    key, back, Escape/opening-key/context-reset cancel, completion,
+    return-to-caps-lock, Caps Lock + letter, and modified Escape.
+  - Updated keys/README-keys, README, VERSION (1.10.0), ROADMAP.md,
+    plans/P05-keyboard-actions.md, and work/WHATNOW.
+  - Verified with tools/idol-check on tam-idol (passed for 1.10.0) and
+    76-character plain-text line checks.
+
+FAILED
+
+  Nothing.
+
+HANDOFF
+
+  KB12 is done (1.10.0). No further agent slices remain in tam-idol
+  until Fred's KT4 trial (after which 1.10.1 removes the trial
+  wording). Downstream slices KB13 (tam-pane) still wait on KB09, and
+  KB15 (tam-clam) still wait on KB08.

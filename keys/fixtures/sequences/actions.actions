@@ -1,0 +1,35 @@
+# Shared actions file for sequence gesture fixtures (KB12).
+# Every sequence is prefix-free and uses the version 1 format.
+version 1
+
+action signature
+  title Signature
+  context editor
+  chord Meta+Alt+m
+  sequence m s
+  text <<END
+Best wishes,
+Sam
+END
+end
+
+action greeting
+  title Greeting
+  context editor
+  sequence m g
+  text Hello there,
+end
+
+action date-stamp
+  title Date stamp
+  context editor
+  sequence d t
+  template ${date}
+end
+
+action window-menu
+  title Window menu
+  context desktop
+  chord Ctrl+Escape
+  command show-menu
+end

@@ -191,42 +191,72 @@ should be treated as optional aliases:
   chord composing therefore never requires `F1`–`F12` and provides both
   `Caps Lock` (primary) and solo `Right Alt` tap (secondary).
 
-## One-handed chord composing
+## One-handed chord composing and sequences
 
 To make every desktop and application shortcut reachable with one hand,
-Tamlinux provides a sequential **Chord Composer & Command Menu** in both
-`tam-pane` (compositor-wide) and `tam-clam` (standalone on `TERM=linux` or
-other compositors). In `tam-pane`, tap the **Chord key**, then the
-modifiers and primary key one at a time. Tap the **Chord key** again to
-send the chord.
+Tamlinux provides a sequential **Chord Composer, Sequences & Command Menu**
+in both `tam-pane` (compositor-wide) and `tam-clam` (standalone on
+`TERM=linux` or other compositors). In `tam-pane`, tap the **Chord key**,
+then build a chord one key at a time, filter the menu, or enter a
+sequence.
+
+> **Trial defaults (until KT4):** Entering **Sequence** mode with
+> unmodified `Enter` at the untouched composer, cancelling a sequence with
+> unmodified `Escape`, and stepping up with `Backspace` are **trial
+> defaults** until Fred's KT4 trial. After KT4, Fred's final choices will
+> be recorded as `tam-idol` `1.10.1` and this trial notice removed.
 
 | Role | Default physical key | Notes |
 | --- | --- | --- |
-| **Primary Chord key** | `Caps Lock` | Three-mode state machine (see below); works on PCs, laptops, all MacBooks (including Touch Bar), and 60% boards. Configurable. |
-| **Secondary Chord key** | Solo `Right Alt` (`Option`) tap | Press and release with no intervening key. Enters Chord Builder directly (never toggles Caps Lock); covers Chromebooks and preserves `AltGr` when held with another key. Configurable. |
+| **Primary Chord key** | `Caps Lock` | Opens **Pluripotent** from `idle`; works on PCs, laptops, all MacBooks (including Touch Bar), and 60% boards. Configurable. |
+| **Secondary Chord key** | Solo `Right Alt` (`Option`) tap | Press and release with no intervening key. Enters untouched **Chord Builder** directly (never toggles Caps Lock); covers Chromebooks and preserves `AltGr` when held with another key. Configurable. |
 
-### Three-state `Caps Lock` machine (`tam-pane`)
+### Composer states (`tam-pane`)
 
-1. **Pluripotent** opens the composer with the full command menu.
-   - Tapping a modifier (`Meta`, `Ctrl`, `Alt`, `Shift`) enters **Chord
-     Builder** and latches it. Up, Down, Page Up and Page Down enter the
-     builder and select a menu command.
-   - Pressing `A`–`Z` immediately enters **Regular Caps Lock** and sends
-     that letter uppercase.
-   - Pressing `Caps Lock` again with nothing ready cancels.
-2. **Chord Builder** lets you tap modifiers and the chord key in sequence.
-   For example, `Caps Lock → Meta → A → Caps Lock` sends `Meta+A`.
-   `Escape` can supply the chord key, as in `Ctrl+Esc`.
-   - With no modifier latched, use navigation keys to select a command
-     or type to filter the menu. Backspace edits the filter or clears the
-     pending key or selection. Unmodified Enter leaves the composer open.
-   - Press `Caps Lock` to send a complete chord, run a selected or filtered
-     command, or cancel if nothing is ready. For a chord, tam-pane checks
-     its own bindings first and forwards unbound chords to the focused app.
-   - If you opened the builder with a solo `Right Alt` tap, tap `Right Alt`
-     again to confirm or cancel.
-3. **Regular Caps Lock** makes `A`–`Z` behave as if Shift were held.
-   Press `Caps Lock` again to turn it off.
+The composer has five states (`idle`, `pluripotent`, `building`,
+`sequence`, and `caps_lock`). **There are no timeouts in any state:** the
+composer waits indefinitely until the user completes, steps back, cancels,
+or a context reset occurs. Shared transition fixtures live in
+[keys/fixtures/sequences/](fixtures/sequences/cases.txt).
+
+| State | How it is entered | Next keys | Way out |
+| --- | --- | --- | --- |
+| **`idle`** | Startup, or after leaving the composer | All ordinary keys and held chords pass through normally. `Caps Lock` opens `pluripotent`. Solo `Right Alt` tap opens untouched `building`. | `Caps Lock` → `pluripotent`; solo `Right Alt` tap → untouched `building`. |
+| **`pluripotent`** | `Caps Lock` from `idle`, or `Backspace` from `sequence` at depth 0 (when opened by `Caps Lock`) | **Unmodified `Enter` (`Return` / `KP_Enter`)** *(trial)* → opens `sequence` at depth 0. **`a`–`z`** → enters `caps_lock` and sends that letter uppercase. **Modifier (`Meta`, `Ctrl`, `Alt`, `Shift`)** → enters `building` and latches it. **`Up`/`Down`/`PageUp`/`PageDown`** → enters `building` and selects a menu command. **Mark/punctuation + typing key** → Compose handoff. **Other key (including unmodified `Escape`)** → enters `building` as pending key. **`Backspace`** → no-op. | `Caps Lock` (nothing ready) → `idle` (cancel); `a`–`z` → `caps_lock`; `Enter` → `sequence`; context reset → `idle`. |
+| **`building`** | Solo `Right Alt` tap from `idle` or `caps_lock` (untouched), from `pluripotent` via modifier/nav/key, or `Backspace` from `sequence` at depth 0 (when opened by `Right Alt`) | **Unmodified `Enter` when untouched** (no latched modifier, no pending key, no filter, no selection) *(trial)* → opens `sequence` at depth 0. **Unmodified `Enter` when touched** → consumed no-op. **Modifier** → toggles latched modifier (`Ctrl+Esc` built here is a chord). **`Up`/`Down`/`PageUp`/`PageDown`** (no latched modifier) → moves menu selection. **Printable key** (no latched modifier) → appends to menu filter (or Compose handoff after a mark). **`Backspace`** (no latched modifier) → deletes one filter char, or clears pending key/selection. **Any key with a latched modifier** (including `Enter` or `Escape`) → sets pending chord primary key. | Opening key (`Caps Lock` or solo `Right Alt` tap): finishes a pending chord (checked in `tam-pane` first, forwarded to the focused app if unbound), runs a selected/filtered menu command, or cancels if nothing is ready; returns to `idle` (or `caps_lock` if opened from `caps_lock`). Context reset → `idle` (or `caps_lock`). |
+| **`sequence`** *(trial)* | Unmodified `Enter` (`Return` / `KP_Enter`) at the untouched composer (`pluripotent` or untouched `building`) | **Matching prefix step** → appends the step and displays the next valid keys with their titles (or action ID if non-ASCII cannot be drawn). **Matching leaf step** → runs the action immediately and exits (sequences are prefix-free, so no extra confirmation tap is needed). **Unmatched key** → consumed no-op; stays at the current prefix with next keys visible so nothing leaks to the focused app. **Unmodified `Backspace`** *(trial)* → pops the last step; at depth 0, returns to the untouched composer (`pluripotent` if opened by `Caps Lock`, untouched `building` if opened by `Right Alt`). **Held modifier + `Escape`** (for example physical `Ctrl+Escape`) → exits `sequence` and dispatches/forwards as a chord, never as a sequence cancel. | Leaf completion → runs action and returns to `idle` (or `caps_lock`); **unmodified `Escape`** *(trial)* → cancels and returns to `idle` (or `caps_lock`); opening key (`Caps Lock` or solo `Right Alt` tap) → cancels and returns to `idle` (or `caps_lock`); `Backspace` at depth 0 → untouched composer; context reset → cancels to `idle` (or `caps_lock`). After any cancel or completion, the next key types normally. |
+| **`caps_lock`** | `a`–`z` from `pluripotent` | `a`–`z` (unmodified) behave as if `Shift` were held; all other keys pass through normally. Solo `Right Alt` tap opens untouched `building` while remembering to return to `caps_lock`. | `Caps Lock` → `idle`. |
+
+### Context resets and safety invariants
+
+- **Context resets:** Focus change, screen lock, keymap change, or
+  action-file reload clears `pluripotent`, `building`, and `sequence`
+  immediately without firing any action, returning to `idle` (or
+  `caps_lock` if opened from `caps_lock` via solo `Right Alt`).
+- **Modified `Escape` is always a chord:** Whether held physically
+  (`Ctrl+Escape`) or latched in `building` (`Caps Lock → Ctrl → Escape →
+  Caps Lock`), a modified `Escape` is never treated as a sequence cancel.
+- **No timeouts:** Neither chords nor sequences expire on a timer.
+- **Caps Lock stays Caps Lock:** `Caps Lock` followed by `a`–`z` in
+  `pluripotent` still enters `caps_lock` and types an uppercase letter.
+
+### Rule changes from 1.9.0
+
+Compared with the 1.9.0 three-state composer:
+
+- **Changed (trial):** Unmodified `Enter` (`Return` / `KP_Enter`) at the
+  *untouched* composer (`pluripotent` or untouched `building`) now enters
+  **Sequence** mode instead of doing nothing. When the composer is already
+  touched (filter, selection, or pending key), unmodified `Enter` remains
+  a no-op; with a latched modifier, `Enter` still supplies the chord key.
+- **Added (trial):** The `sequence` state, with unmodified `Escape` to
+  cancel, unmodified `Backspace` to step up (and return to the untouched
+  composer from depth 0), opening-key cancel, immediate completion on
+  prefix-free leaves, and stay-at-prefix on unmatched keys.
+- **Unchanged:** `Caps Lock` + `a`–`z` for Regular Caps Lock, solo
+  `Right Alt` tap, held `AltGr`, shifted marks / Compose handoff, menu
+  navigation and filtering, modified `Escape` as a chord, opening-key
+  confirm/cancel in `building`, and zero timeouts.
 
 ### Standalone `tam-clam` (`TERM=linux` / SSH)
 
@@ -234,7 +264,10 @@ Over a plain TTY, bare modifier presses send no bytes. Inside `tam-clam`'s
 unified chord composer and command menu (`chord-compose` / `Ctrl+E`),
 **`Tab`** cycles latched modifiers (`Ctrl+`, `Alt+`, `Shift+`, `Ctrl+Shift+`,
 `Alt+Shift+`, none) without relying on function keys, while `Up`/`Down` +
-`Enter` or substring filtering runs any named widget.
+`Enter` or substring filtering runs any named widget. Eligible text
+actions and sequences from this machine's action files also appear in the
+`Ctrl+E` menu; `Tab`, arrows, `Enter`, `Escape`, and empty `Backspace`
+keep their existing prompt and menu behavior.
 
 ## Standard `Ctrl` map (decided 2026-11-23)
 

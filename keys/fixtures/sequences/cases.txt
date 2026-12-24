@@ -1,0 +1,186 @@
+# Shared sequence and cancelling gesture fixtures (KB12, trial defaults).
+#
+# Actions loaded: keys/fixtures/sequences/actions.actions
+#   signature   -> sequence m s  (title: Signature)
+#   greeting    -> sequence m g  (title: Greeting)
+#   date-stamp  -> sequence d t  (title: Date stamp)
+#   window-menu -> chord Ctrl+Escape
+#
+# Format:
+#   case <name>
+#   start <idle|caps_lock>
+#   key <event> -> <state> [result]
+#   event <focus-change|lock|keymap-change|reload> -> <state> [result]
+#
+# Key events:
+#   Caps_Lock          primary chord key tap
+#   Right_Alt_tap      solo secondary chord key press+release
+#   Return             unmodified Enter (KP_Enter behaves identically)
+#   Escape             unmodified Escape
+#   BackSpace          unmodified Backspace
+#   Ctrl               modifier tap (latches modifier in building)
+#   Ctrl+Escape        held modifier + Escape
+#   <letter>           unmodified layout symbol
+#
+# States:
+#   idle, pluripotent, building, building(mods=...), sequence(depth=N,prefix=...),
+#   caps_lock
+#
+# Results:
+#   consume            event consumed by composer, no action fired
+#   passthrough        event forwarded to focused app normally
+#   caps_letter(A)     uppercase letter emitted in Regular Caps Lock
+#   next(k1,k2)        next valid sequence keys shown to user
+#   run(id)            sequence completed immediately, action fired
+#   chord(spec)        chord dispatched or forwarded (never sequence cancel)
+#   cancel             composer dismissed without firing an action
+
+case entry-caps-lock
+start idle
+key Caps_Lock -> pluripotent consume
+key Return -> sequence(depth=0,prefix=) next(d,m)
+
+case entry-right-alt
+start idle
+key Right_Alt_tap -> building consume
+key Return -> sequence(depth=0,prefix=) next(d,m)
+
+case entry-rejected-when-touched
+start idle
+key Caps_Lock -> pluripotent consume
+key Ctrl -> building(mods=Ctrl) consume
+key Return -> building(mods=Ctrl,sym=Return) consume
+key Caps_Lock -> idle chord(Ctrl+Return)
+
+case step-and-unmatched
+start idle
+key Caps_Lock -> pluripotent consume
+key Return -> sequence(depth=0,prefix=) next(d,m)
+key m -> sequence(depth=1,prefix=m) next(g,s)
+key z -> sequence(depth=1,prefix=m) next(g,s) consume
+
+case back-step-and-root-caps-lock
+start idle
+key Caps_Lock -> pluripotent consume
+key Return -> sequence(depth=0,prefix=) next(d,m)
+key m -> sequence(depth=1,prefix=m) next(g,s)
+key BackSpace -> sequence(depth=0,prefix=) next(d,m)
+key BackSpace -> pluripotent consume
+key Caps_Lock -> idle cancel
+
+case back-root-right-alt
+start idle
+key Right_Alt_tap -> building consume
+key Return -> sequence(depth=0,prefix=) next(d,m)
+key BackSpace -> building consume
+key Right_Alt_tap -> idle cancel
+
+case cancel-escape-depth0
+start idle
+key Caps_Lock -> pluripotent consume
+key Return -> sequence(depth=0,prefix=) next(d,m)
+key Escape -> idle cancel
+key a -> idle passthrough
+
+case cancel-escape-mid-sequence
+start idle
+key Caps_Lock -> pluripotent consume
+key Return -> sequence(depth=0,prefix=) next(d,m)
+key m -> sequence(depth=1,prefix=m) next(g,s)
+key Escape -> idle cancel
+key s -> idle passthrough
+
+case cancel-opening-key-caps-lock
+start idle
+key Caps_Lock -> pluripotent consume
+key Return -> sequence(depth=0,prefix=) next(d,m)
+key m -> sequence(depth=1,prefix=m) next(g,s)
+key Caps_Lock -> idle cancel
+key s -> idle passthrough
+
+case cancel-opening-key-right-alt
+start idle
+key Right_Alt_tap -> building consume
+key Return -> sequence(depth=0,prefix=) next(d,m)
+key m -> sequence(depth=1,prefix=m) next(g,s)
+key Right_Alt_tap -> idle cancel
+key s -> idle passthrough
+
+case cancel-returns-to-caps-lock
+start caps_lock
+key Right_Alt_tap -> building consume
+key Return -> sequence(depth=0,prefix=) next(d,m)
+key m -> sequence(depth=1,prefix=m) next(g,s)
+key Escape -> caps_lock cancel
+key a -> caps_lock caps_letter(A)
+
+case cancel-on-focus-change
+start idle
+key Caps_Lock -> pluripotent consume
+key Return -> sequence(depth=0,prefix=) next(d,m)
+key m -> sequence(depth=1,prefix=m) next(g,s)
+event focus-change -> idle cancel
+key s -> idle passthrough
+
+case cancel-on-lock
+start idle
+key Caps_Lock -> pluripotent consume
+key Return -> sequence(depth=0,prefix=) next(d,m)
+key m -> sequence(depth=1,prefix=m) next(g,s)
+event lock -> idle cancel
+
+case cancel-on-keymap-change
+start idle
+key Caps_Lock -> pluripotent consume
+key Return -> sequence(depth=0,prefix=) next(d,m)
+event keymap-change -> idle cancel
+
+case cancel-on-reload
+start idle
+key Caps_Lock -> pluripotent consume
+key Return -> sequence(depth=0,prefix=) next(d,m)
+event reload -> idle cancel
+
+case complete-signature-caps-lock
+start idle
+key Caps_Lock -> pluripotent consume
+key Return -> sequence(depth=0,prefix=) next(d,m)
+key m -> sequence(depth=1,prefix=m) next(g,s)
+key s -> idle run(signature)
+key x -> idle passthrough
+
+case complete-greeting-right-alt
+start idle
+key Right_Alt_tap -> building consume
+key Return -> sequence(depth=0,prefix=) next(d,m)
+key m -> sequence(depth=1,prefix=m) next(g,s)
+key g -> idle run(greeting)
+key x -> idle passthrough
+
+case complete-returns-to-caps-lock
+start caps_lock
+key Right_Alt_tap -> building consume
+key Return -> sequence(depth=0,prefix=) next(d,m)
+key d -> sequence(depth=1,prefix=d) next(t)
+key t -> caps_lock run(date-stamp)
+key a -> caps_lock caps_letter(A)
+
+case preserved-caps-letter
+start idle
+key Caps_Lock -> pluripotent consume
+key a -> caps_lock caps_letter(A)
+key Caps_Lock -> idle consume
+
+case preserved-latched-ctrl-escape
+start idle
+key Caps_Lock -> pluripotent consume
+key Ctrl -> building(mods=Ctrl) consume
+key Escape -> building(mods=Ctrl,sym=Escape) consume
+key Caps_Lock -> idle chord(Ctrl+Escape)
+
+case preserved-held-ctrl-escape-in-sequence
+start idle
+key Caps_Lock -> pluripotent consume
+key Return -> sequence(depth=0,prefix=) next(d,m)
+key m -> sequence(depth=1,prefix=m) next(g,s)
+key Ctrl+Escape -> idle chord(Ctrl+Escape)

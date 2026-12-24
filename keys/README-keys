@@ -8,4 +8,5 @@ bindings there.
 IN THIS REPOSITORY
 
   keybindings.md   the Tamlinux keybinding standard
-  fixtures/        valid and invalid action files with expected outcomes
+  fixtures/        action-file and sequence-gesture fixtures with
+                   expected outcomes

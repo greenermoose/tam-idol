@@ -10,7 +10,7 @@ tam-idol has no program in it. Its version (VERSION) is the version of
 the standard, and each repository's README says which version it
 follows, for example:
 
-  Follows the tam-idol 1.9.0 standard.
+  Follows the tam-idol 1.10.0 standard.
 
 tools/idol-check reports what a repository is missing.
 
@@ -65,9 +65,10 @@ KEYBINDINGS
 
   keys/keybindings.md is the shared standard for every Tamlinux
   program with keyboard bindings. It defines key ownership, common
-  actions, and console fallbacks. arch/keyboard-actions.md specifies
-  the shared versioned actions file format, and keys/fixtures/ holds
-  valid and invalid test fixtures with expected outcomes. Each program
+  actions, console fallbacks, and one-handed chord and sequence
+  gestures. arch/keyboard-actions.md specifies the shared versioned
+  actions file format, and keys/fixtures/ holds action-file and
+  sequence-gesture test fixtures with expected outcomes. Each program
   documents its own bindings in keys/keybindings.md (with
   keys/README-keys) and links to the standard there.
 

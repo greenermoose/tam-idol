@@ -1,6 +1,6 @@
 # P05 — Specify keyboard actions shared by the desktop and applications
 
-**Status** — In progress, 1.9.0 done. Next: KB12.
+**Status** — In progress, 1.10.0 done. Next: KT4 (then 1.10.1).
 [The existing standard](../keys/keybindings.md) still governs bindings.
 
 ## Goal
@@ -50,7 +50,7 @@ next free one and keep the KB number.
 
 ### KB12 — Specify sequences and cancelling (1.10.0)
 
-- **Status:** todo
+- **Status:** done 2026-12-24, 1.10.0
 - **Who:** agent
 - **Needs:** KB07
 - **Claim:** keys/keybindings.md, fixtures
