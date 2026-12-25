@@ -3,18 +3,22 @@ WHATNOW
 What tam-idol is doing now and what comes next. Read this first; revise
 it at the end of every session (work/README-work).
 
-Updated: 2026-12-24, with W32
+Updated: 2026-12-25, with W33
 
 
 STATE
+
+  W33 (1.10.1). Fred settled the sequence keys in KT4: Enter opens a
+  sequence, Escape cancels it, and tam-keys keeps its name. The trial
+  wording is gone from keys/keybindings.md. The rules did not change.
+  P05 is done.
 
   W32 (1.10.0, KB12 done). Specified trial one-handed sequence and
   cancelling gestures in keys/keybindings.md (Enter at untouched
   composer opens sequences, unmodified Escape cancels, Backspace goes
   up one step, no timeouts, modified Escape remains a chord, Caps Lock
   + letter stays Caps Lock) and added shared sequence fixtures in
-  keys/fixtures/sequences/. All P05 agent slices are done; 1.10.1 waits
-  for Fred's KT4 trial.
+  keys/fixtures/sequences/. All P05 agent slices are done.
 
   W31 (1.9.0, KB07 done). Specified the shared versioned keyboard
   actions file format in arch/keyboard-actions.md and

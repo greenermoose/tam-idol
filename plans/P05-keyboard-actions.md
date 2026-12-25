@@ -1,6 +1,6 @@
 # P05 — Specify keyboard actions shared by the desktop and applications
 
-**Status** — In progress, 1.10.0 done. Next: KT4 (then 1.10.1).
+**Status** — Done, 1.9.0 to 1.10.1 (2026-12-25).
 [The existing standard](../keys/keybindings.md) still governs bindings.
 
 ## Goal
@@ -67,5 +67,6 @@ next free one and keep the KB number.
 ## Dependencies, risks and open points
 
 An example in a plan does not reserve keys. No program needs the
-standards checker at run time. After KT4, record Fred's gesture choices
-as 1.10.1 and remove the trial wording.
+standards checker at run time. Fred settled the gestures in KT4 on
+2026-12-25: Enter opens a sequence, Escape cancels it, and the program
+keeps the name tam-keys. 1.10.1 records it.

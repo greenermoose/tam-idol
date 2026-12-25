@@ -1,4 +1,4 @@
-# Shared sequence and cancelling gesture fixtures (KB12, trial defaults).
+# Shared sequence and cancelling gesture fixtures (KB12, settled in KT4).
 #
 # Actions loaded: keys/fixtures/sequences/actions.actions
 #   signature   -> sequence m s  (title: Signature)

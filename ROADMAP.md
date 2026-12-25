@@ -4,7 +4,7 @@
 layout, folder READMEs, keybinding rules, coding standards, roadmap format, and
 `tools/idol-check`.
 
-- **Current version:** `1.10.0` (branch `dev`)
+- **Current version:** `1.10.1` (branch `dev`)
 - **Progress:** All 4 phases done. Later versions are described below the phases.
 - **Versioning:** `VERSION` is the version of the standard; minor adds to
   or changes the standard, patch fixes wording or `tools/idol-check`
@@ -93,6 +93,7 @@ program. Say "Do the next work slice for tam-idol" to continue.
 | --- | --- | --- |
 | **1.9.0** | Specify actions and their file format (KB07) | Done (2026-12-24) |
 | **1.10.0** | Specify sequences and cancelling (KB12) | Done (2026-12-24) |
+| **1.10.1** | Settle the sequence keys after Fred's trial (KT4) | Done (2026-12-25) |
 
 ## How a milestone is done
 
