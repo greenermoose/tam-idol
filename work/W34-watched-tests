@@ -1,0 +1,37 @@
+W34 WATCH TESTS AND STOP PAUSING IN THEM (1.11.0)
+
+Date: 2026-12-25
+AI harness: Claude Code 2.1.358
+AI model: claude-opus-5-6
+
+GUIDANCE
+
+  Fred: "What they should be doing instead is carefully monitoring every
+  test so if it hangs they know within a second or two." And: "Review all
+  tests and improve them for coverage and efficiency." And, about pauses:
+  "This is not helpful, wastes time, and obscures what our code is
+  actually doing."
+
+DONE
+
+  - make-timer.lua watches the stages of test, check and sanitize sessions.
+    It reports a quiet stage after 2 seconds and stops it after 5.
+  - "each" runs independent commands side by side.
+  - Test sessions cannot gain root. The same day an agent removed a running
+    Tamlinux while timing a test by hand.
+  - arch/make-standard.md has the rules for waiting without a pause.
+
+VERIFIED
+
+  The suites of the 24 repositories that carry the helper and have tests
+  pass with it. tam-zest has no suite.
+  The watchdog found a real 11-second idle wait in tam-stem.
+
+FAILED
+
+  Nothing.
+
+HANDOFF
+
+  idol-check does not look for fixed sleeps. Scripts that run inside
+  virtual machines (tam-balm, tam-zest) still have some.

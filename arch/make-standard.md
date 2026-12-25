@@ -117,6 +117,54 @@ Rules for the concluding report:
   session exit, not inside `build/`, so `make clean` can delete `build/`
   without losing its own timing report.
 
+## Tests are watched
+
+A `session` whose label names `test`, `check` or `sanitize` watches its
+stages. Nobody has to guess a time limit and wait for it.
+
+- **Quiet.** After 2 seconds in which no process of the stage ran and none
+  waited for a disk, the helper prints `[quiet]` and the process tree with
+  what each process waits for.
+- **Stalled.** After 5 such seconds (`TAM_STALL_LIMIT`) it stops the stage
+  and fails it with status 124.
+- **Too long.** A stage that is still busy after 300 seconds
+  (`TAM_STAGE_LIMIT`) is stopped too.
+- `TAM_MAKE_WATCH=0` turns this off, for a debugger.
+
+A test session cannot gain root either: `pkexec` and `sudo` fail inside it.
+A test that needs root belongs in a container or a virtual machine.
+
+## Tests do not pause
+
+A fixed wait hides a race. It is too short on a busy computer and wasted on
+an idle one. Find what the code waits for and wait for that.
+
+- **For something to happen:** read the pipe, `poll` the descriptor, wait for
+  the process, or ask the program for its state. If it cannot say when it is
+  idle, give it a way to say so.
+- **For nothing to happen:** cause a later event that would arrive after the
+  unwanted one, and check the order. Silence proves nothing.
+- **For a deadline in the product:** make it a compile-time value
+  (`#ifndef ASK_TIMEOUT_MS`) and build the test with a short one, or wrap the
+  clock call in the test's link step.
+- A polling loop is the last choice. It needs a limit and a failure message
+  that says what did not happen.
+
+If a wait in the product makes a test pass, the product has the bug.
+
+## Tests run side by side
+
+`each` runs commands at the same time, one per processor, and prints the
+output of each when it ends. Use it for every set of test programs that do
+not share a file, a port or a display:
+
+```makefile
+	@$(RUN_EACH) "Unit tests" $(TEST_BINS) "$(LUA) tests/cli.lua"
+```
+
+`JOBS` sets how many. Build stages take `$(PAR)`, which adds `-j` unless
+`make` already runs with a job server.
+
 ## Reference helper and Makefile wiring
 
 `tam-idol` provides a self-contained Lua 5.5 helper in
@@ -133,6 +181,9 @@ export TIMING
 MAKE_TIMER  := $(if $(wildcard $(CURDIR)/tools/make-timer.lua),$(LUA) $(CURDIR)/tools/make-timer.lua,)
 RUN_SESSION  = $(if $(MAKE_TIMER),$(MAKE_TIMER) session,)
 RUN_STAGE    = $(if $(MAKE_TIMER),$(MAKE_TIMER) run,sh -c 'shift; exec "$$@"' _)
+RUN_EACH     = $(if $(MAKE_TIMER),$(MAKE_TIMER) each,sh -c 'shift; for c; do sh -c "$$c" || exit 1; done' _)
+JOBS        ?= $(shell nproc)
+PAR          = $(if $(findstring jobserver,$(MAKEFLAGS)),,-j$(JOBS))
 
 .PHONY: all _all test _test install _install uninstall _uninstall clean _clean
 
@@ -146,8 +197,8 @@ test:
 	+@$(RUN_SESSION) "my-repo: test" $(MAKE) --no-print-directory _test
 
 _test:
-	@$(RUN_STAGE) "Build binary" $(MAKE) --no-print-directory build/my-bin
-	@$(RUN_STAGE) "Unit tests" ./build/test_my_bin
+	+@$(RUN_STAGE) "Build tests" $(MAKE) $(PAR) --no-print-directory $(TEST_BINS)
+	@$(RUN_EACH) "Unit tests" $(TEST_BINS)
 
 clean:
 	+@$(RUN_SESSION) "my-repo: clean" $(MAKE) --no-print-directory _clean

@@ -3,10 +3,15 @@ WHATNOW
 What tam-idol is doing now and what comes next. Read this first; revise
 it at the end of every session (work/README-work).
 
-Updated: 2026-12-25, with W33
+Updated: 2026-12-25, with W34
 
 
 STATE
+
+  W34 (1.11.0). make-timer.lua watches test stages, stops one that does
+  nothing for 5 seconds, runs commands side by side with "each" and keeps
+  tests from getting root. arch/make-standard.md says how to wait without
+  a pause.
 
   W33 (1.10.1). Fred settled the sequence keys in KT4: Enter opens a
   sequence, Escape cancels it, and tam-keys keeps its name. The trial
