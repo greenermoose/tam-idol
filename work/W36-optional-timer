@@ -1,0 +1,36 @@
+W36 LET MAKE RUN WITHOUT THE TIMER
+
+Date: 2026-12-26
+AI harness: Claude Code 2.1.358
+AI model: claude-opus-5-6
+Continues: W34
+
+GUIDANCE
+
+  Fred: "We should not be requiring any LuaJIT modules, should we?"
+  Fred: "Yes, fix the other 18 repos and coordinate with agy to fix
+  tam-balm."
+  Fred: "Yes, update the template in tam-idol to match"
+
+DONE
+
+  - A check on Alpine stopped because make-timer.lua could not load bit.
+    bit and ffi are tam-moon's Lua 5.5 modules, not LuaJIT's, but a
+    missing timer should not stop a build.
+  - The template in arch/make-standard.md now tries the timer first. If
+    it cannot start, make prints one notice and runs the stages without
+    it. RUN_SESSION has the fallback that RUN_STAGE and RUN_EACH had, so
+    "make MAKE_TIMER=" works.
+  - The block is the one committed in 18 repositories today.
+  - Built a scratch project from the template and ran it with the timer,
+    with the modules hidden, without Lua and with MAKE_TIMER= set.
+
+FAILED
+
+  Nothing.
+
+HANDOFF
+
+  Without the timer, nothing stops a test from reaching sudo or pkexec.
+  libtam, tam-bud, tam-pane and tam-twig still stop when the modules are
+  missing, unless MAKE_TIMER= is given.

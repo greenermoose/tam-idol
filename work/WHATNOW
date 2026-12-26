@@ -3,10 +3,16 @@ WHATNOW
 What tam-idol is doing now and what comes next. Read this first; revise
 it at the end of every session (work/README-work).
 
-Updated: 2026-12-25, with W35
+Updated: 2026-12-26, with W36
 
 
 STATE
+
+  W36 (1.11.2). The Makefile template in arch/make-standard.md runs
+  without the timer when bit and ffi are missing. 18 repositories have
+  the same block on dev. tam-balm's is with agy. libtam, tam-bud,
+  tam-pane and tam-twig have the RUN_SESSION fallback but not the check.
+  tam-zest has its own check, and tam-moon builds the modules itself.
 
   W35 (1.11.1). tools/idol-check --waits lists possible fixed waits.
   Review the matches before changing tests. See arch/make-standard.md.
