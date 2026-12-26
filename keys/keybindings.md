@@ -370,6 +370,8 @@ double-acting `Ctrl` codes).
   - `/` — find (`find`, alias for `Ctrl+F`)
   - `n` / `Shift+n` (`N`) — next / previous search match (`find-next` / `find-prev`)
   - `q` — quit (`quit`, alias for `Ctrl+Q`)
+  - `tam-file` also quits on `q` (Fred, 2026-12-26), since it types
+    text only in a find, filter or prompt
 
 ### 4. `TERM=linux` and compact-keyboard `Alt` fallbacks
 
@@ -410,6 +412,88 @@ supports **both** non-conflicting styles:
   `Meta+;`/`'` (vertical) for normal increments, `Meta+Shift+,`/`.`/`;`/`'`
   for **large** increments, and `Meta+Ctrl+,`/`.`/`;`/`'` for **small**
   increments.
+
+## Terminal interface rules
+
+Fred approved these on 2026-12-26 with the design of the shared terminal
+interface ([libtam P12](https://github.com/greenermoose/libtam/blob/dev/plans/P12-terminal-interface.md)).
+They apply to the lists, views, menus and prompts of Tamlinux terminal
+programs, as each program moves to the shared library.
+
+### Screen and color
+
+- One title row: program name, then the location or tabs.
+- One bottom row: state on the left, hints and version on the right.
+  Prompts, questions and errors take this row. `Ctrl+G` holds the rest
+  of the hints.
+- Panes are divided by one line. Boxes are only for menus and help.
+- The focused pane's current row is reverse video with `>`; other panes
+  show `>` only. Marked rows have `*`. Color is never the only sign.
+- Side panes close before text is cut. Below 20 by 5 the program says
+  the window is too small.
+- Programs name a color role, never a color: text, dim, title, current,
+  marked, accent, warning, error, match, border. There are sets for 256
+  colors, the eight console colors, and none (`NO_COLOR`).
+
+### Keys in every list and view
+
+| Key | Action |
+| --- | --- |
+| `Up` `Down`, `k` `j` | move one row |
+| `PageUp` `PageDown`, `b` `Space` | move one page |
+| `Home` `End` | first, last |
+| `Enter` | open |
+| `Right` `Left` | open or close a branch; else next or previous column |
+| `v` | mark or unmark the row |
+| `Ctrl+F`, `/`, then `n` `N` | find; next and previous |
+| `Tab`, `Shift+Tab` or `Alt+I` | next or previous pane |
+| `Alt+1` to `Alt+0`, `Alt+P` `Alt+N` | choose a tab |
+| `Ctrl+E`, `Ctrl+G` | commands, help |
+| `Escape` | close the overlay, prompt or search; never quits |
+| `q` | leave the view in front; quit from the first one |
+
+Plain letters act only where no text is being typed. `Alt+[` and `Alt+]`
+are never bound: they begin terminal control sequences.
+
+### Mouse
+
+- Every visible control takes a click: rows, tabs, menu entries, hints
+  and buttons.
+- A click moves the current row; a click on the current row opens it.
+  There is no timed double click.
+- A right click opens the row's menu. In a text field it pastes.
+- The wheel scrolls what is under the pointer.
+- There is no middle click.
+- A short document that returns to the shell leaves the mouse alone.
+
+### Prompts and questions
+
+- One line editor: cursor movement, word jumps, `Ctrl+A`, copy, cut,
+  paste, undo, redo, `Ctrl+K`, history on `Up` and `Down`, completion on
+  `Tab`.
+- A question takes `y`, `n`, `Enter` for the marked answer, or `Escape`.
+  Where data can be lost or mail sent, `No` is marked. Pasted text never
+  answers a question.
+
+## What the checker reads
+
+`tools/idol-check` requires `keys/keybindings.md` where the source reads
+keys, with `keys/README-keys` and a link to this standard. In that file
+it reads the key columns of tables (headed `Key`, `Keys`, `Gesture`,
+`Primary` or a fallback), list items that begin with a key, and `bind`
+lines. It reports:
+
+- `Meta` outside `tam-pane`, `tam-stem`, `tam-twig` and `tamlinux`;
+- more than two modifiers, `Super`, or `C-`, `M-` and `^` notation;
+- `Alt+Left`, `Alt+Right`, `Alt+F1` to `Alt+F12`, `Alt+[` and `Alt+]`;
+- `Ctrl+H`, `Ctrl+I`, `Ctrl+J`, `Ctrl+M`, `Ctrl+[` and `Ctrl+Shift` with
+  a letter;
+- a `Ctrl` letter whose named action differs from the standard map, or a
+  reserved letter that runs an action.
+
+A program that prints its keys with `--binds` can be checked against what
+it really does: `program --binds | lua tools/check-keys.lua --binds program`.
+The checker does not otherwise compare the documents with the source.
 
 ## Action and binding file format
 

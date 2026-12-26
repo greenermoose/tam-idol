@@ -4,7 +4,7 @@
 layout, folder READMEs, keybinding rules, coding standards, roadmap format, and
 `tools/idol-check`.
 
-- **Current version:** `1.11.2` (branch `dev`)
+- **Current version:** `1.12.0` (branch `dev`)
 - **Progress:** All 4 phases done. Later versions are described below the phases.
 - **Versioning:** `VERSION` is the version of the standard; minor adds to
   or changes the standard, patch fixes wording or `tools/idol-check`
@@ -97,6 +97,14 @@ program. Say "Do the next work slice for tam-idol" to continue.
 | **1.11.1** | List test waits for review with `tools/idol-check --waits` | Done (2026-12-25) |
 | **1.11.0** | Watch tests for stalls, run them side by side, and allow no fixed pauses (`arch/make-standard.md`) | Done (2026-12-25) |
 | **1.10.1** | Settle the sequence keys after Fred's trial (KT4) | Done (2026-12-25) |
+
+## Keybinding check
+
+Tamlinux 0.9 slice NB05. Fred chooses the exceptions.
+
+| Version | Milestone | Status |
+| --- | --- | --- |
+| **1.12.0** | State the terminal interface rules and check key files and banned keys (`tools/check-keys.lua`) | Done (2026-12-26) |
 
 ## How a milestone is done
 

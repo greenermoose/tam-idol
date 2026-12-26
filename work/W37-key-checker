@@ -1,0 +1,18 @@
+W37 - interface rules and key checker (1.12.0), 2026-12-26
+
+Asked: Tamlinux 0.9 slice NB05 (Plan 71), with another session doing
+NB03 in libtam.
+
+Done:
+- keys/keybindings.md states the terminal interface rules Fred approved
+  with libtam P12, and what the checker reads.
+- tools/check-keys.lua, run by tools/idol-check: requires a key file
+  where src/ reads keys, its README and link, and reports banned keys.
+  It also checks --binds output.
+- tests/check-keys.lua: one passing and one failing sample.
+  Run it with: lua tests/check-keys.lua
+- Run over every public repository. Several now report gaps; that is
+  the audit, and no other repository was changed.
+
+Limits: the check reads documents and --binds output, not source. The
+source was searched by hand for the audit.

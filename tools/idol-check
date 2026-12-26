@@ -26,7 +26,7 @@ if [ "${1:-}" = --list ]; then
 	echo "  with corpus (knowledge/ + Makefile): Makefile (with TIMING), tests/"
 	echo "  with playpen/: playpen/README-playpen (no tracked compiled binaries)"
 	echo "  no sandbox/ directory; renamed to playpen/"
-	echo "  with keybindings: keys/keybindings.md (and keys/README-keys) links to tam-idol's keys/keybindings.md"
+	echo "  with keybindings: keys/keybindings.md (and keys/README-keys) links to tam-idol's keys/keybindings.md and binds no banned key (tools/check-keys.lua)"
 	echo "  ROADMAP.md: Phase PHxx headings with existing plans/Pxx-<name>.md links"
 	echo "  branch: dev"
 	exit 0
@@ -197,6 +197,14 @@ for repo in "$@"; do
 		! git -C "$repo" rev-parse -q --verify refs/heads/dev >/dev/null &&
 		! git -C "$repo" rev-parse -q --verify refs/remotes/origin/dev >/dev/null; then
 		gap "has no dev branch"
+	fi
+
+	# Key bindings; tools/check-keys.lua names each finding.
+	if ! command -v lua >/dev/null 2>&1; then
+		gap "cannot check key bindings: lua not found"
+	elif ! found=$(lua "$idol/tools/check-keys.lua" "$repo" 2>&1); then
+		printf '%s\n' "$found"
+		gaps=$((gaps + 1))
 	fi
 
 	if [ "$gaps" -eq 0 ]; then

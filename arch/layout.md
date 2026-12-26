@@ -55,7 +55,9 @@ tam-idol maintains the shared standard in `keys/keybindings.md`, with
 `keys/README-keys` describing the folder. Each Tamlinux program with
 keyboard bindings documents its program-specific bindings in
 `keys/keybindings.md` (with `keys/README-keys`) and links to the
-standard there.
+standard there. `tools/check-keys.lua`, run by `tools/idol-check`, checks
+this and the banned keys listed under "What the checker reads" in the
+standard.
 
 ## Roadmap standard
 
