@@ -475,6 +475,18 @@ are never bound: they begin terminal control sequences.
   Where data can be lost or mail sent, `No` is marked. Pasted text never
   answers a question.
 
+## Exceptions
+
+Fred approved these on 2026-12-26. Review them before the first beta, at
+the end of Tamlinux 0.9.
+
+| Where | Keys | Reason |
+| --- | --- | --- |
+| desktop session | `Alt+Tab`, `Alt+Shift+Tab`, `Ctrl+F3`, `Ctrl+F4`, `Ctrl+F8`, `Ctrl+F12` | habit; no program receives them |
+| `tam-balm` | `Meta` chords | it is the desktop layer on the console |
+| `tam-pane` | `Ctrl+Alt+Shift+Backspace` (emergency quit) | hard to press by accident |
+| `tam-clam` | `Ctrl+\` also discards the line at the prompt | "break" works with or without a command running |
+
 ## What the checker reads
 
 `tools/idol-check` requires `keys/keybindings.md` where the source reads
@@ -483,7 +495,8 @@ it reads the key columns of tables (headed `Key`, `Keys`, `Gesture`,
 `Primary` or a fallback), list items that begin with a key, and `bind`
 lines. It reports:
 
-- `Meta` outside `tam-pane`, `tam-stem`, `tam-twig` and `tamlinux`;
+- `Meta` outside `tam-pane`, `tam-stem`, `tam-twig`, `tamlinux` and
+  `tam-balm`;
 - more than two modifiers, `Super`, or `C-`, `M-` and `^` notation;
 - `Alt+Left`, `Alt+Right`, `Alt+F1` to `Alt+F12`, `Alt+[` and `Alt+]`;
 - `Ctrl+H`, `Ctrl+I`, `Ctrl+J`, `Ctrl+M`, `Ctrl+[` and `Ctrl+Shift` with

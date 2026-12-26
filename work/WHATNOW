@@ -120,8 +120,8 @@ NEXT
 
 
 2026-12-26, NB05 (1.12.0, work/W37): idol-check now checks key bindings.
-Ten public repositories report gaps on purpose; the list and the choices
-for Fred are in tamlinux-private Plan 66.
+Nine public repositories report key gaps on purpose (tam-balm is now an
+approved exception, 1.13.0); the list is in tamlinux-private Plan 66.
 
 
 WAITING FOR FRED

@@ -11,9 +11,10 @@
 -- lines are read, so prose such as "never bind Alt+Left" is not a finding.
 -- A passing check therefore does not prove that the source agrees.
 
--- Repositories that are the desktop layer, which owns Meta.
+-- Repositories that are the desktop layer, which owns Meta. tam-balm is
+-- it on the console (an approved exception; see the standard).
 local desktop = { ["tam-pane"] = true, ["tam-stem"] = true,
-    ["tam-twig"] = true, ["tamlinux"] = true }
+    ["tam-twig"] = true, ["tamlinux"] = true, ["tam-balm"] = true }
 
 -- The standard Ctrl map: one meaning for each letter.
 local ctrl = {
