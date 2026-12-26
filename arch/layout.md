@@ -39,6 +39,7 @@ work/ cutover live in work/history/, read-only and not indexed.
     src/            the source (corpus repositories with knowledge/
                     and Makefile need tests/ but not src/ or playpen/)
     tests/          what make test runs
+                    tools/idol-check --waits lists possible pauses for review
     playpen/        fun ways to test and play with the program
                     (with playpen/README-playpen; compiled binaries are
                     built locally and gitignored, never tracked in Git)

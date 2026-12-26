@@ -152,6 +152,18 @@ an idle one. Find what the code waits for and wait for that.
 
 If a wait in the product makes a test pass, the product has the bug.
 
+Run `tools/idol-check --waits ../tam-balm ../tam-zest` from tam-idol to
+find candidates for review. It searches tracked working files under
+`tests/` (except `tests/vendor/`) and `src/**/check*.mjs` for common sleep
+calls and shell commands. It skips typical comment and declaration lines.
+It can miss wrappers and multi-line calls. Inspect each match to see what
+the test is waiting for. A sleep inside a child used to test cancellation
+may cost only the time it takes to cancel it.
+
+The scan prints matching lines with their locations. It exits 0 with or
+without matches and 2 on usage or Git errors. The usual layout check runs
+separately.
+
 ## Tests run side by side
 
 `each` runs commands at the same time, one per processor, and prints the

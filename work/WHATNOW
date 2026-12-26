@@ -3,10 +3,13 @@ WHATNOW
 What tam-idol is doing now and what comes next. Read this first; revise
 it at the end of every session (work/README-work).
 
-Updated: 2026-12-25, with W34
+Updated: 2026-12-25, with W35
 
 
 STATE
+
+  W35 (1.11.1). tools/idol-check --waits lists possible fixed waits.
+  Review the matches before changing tests. See arch/make-standard.md.
 
   W34 (1.11.0). make-timer.lua watches test stages, stops one that does
   nothing for 5 seconds, runs commands side by side with "each" and keeps
@@ -98,6 +101,10 @@ STATE
 
 
 NEXT
+
+  Test speed follow-up in tam-glot: tests/pipeline.lua waits 300 ms
+  before each of two signals. Wait for the child to be ready, then
+  verify both exit codes and that the destination stays intact.
 
   1. When a repository shows the standard is wrong or missing something,
      change tam-idol first, bump VERSION, and say why in ROADMAP.md.

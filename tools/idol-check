@@ -3,6 +3,7 @@
 #
 #   tools/idol-check <repository> ...   report each gap; exit 1 if any
 #   tools/idol-check --list             print the standard set
+#   tools/idol-check --waits <repo> ... list possible test pauses for review
 #
 # The lists below are arch/layout.md's; change both in the same commit.
 # Read-only: it never changes the repository it checks.
@@ -30,9 +31,35 @@ if [ "${1:-}" = --list ]; then
 	echo "  branch: dev"
 	exit 0
 fi
+waits=no
+if [ "${1:-}" = --waits ]; then
+	waits=yes
+	shift
+fi
 if [ $# -eq 0 ]; then
-	echo "usage: idol-check <repository> ... | --list" >&2
+	echo "usage: idol-check [--waits] <repository> ... | --list" >&2
 	exit 2
+fi
+
+# A timeout fixture or a bounded poll can look just like a fixed pause.
+# Show the source for review without counting matches as layout gaps.
+if [ "$waits" = yes ]; then
+	status=0
+	call='(sleep|usleep|nanosleep|clock_nanosleep|thrd_sleep|g_usleep)[[:space:]]*[(]'
+	command='sleep[[:space:]]+([0-9]|[.][0-9]|[$])'
+	for repo in "$@"; do
+		echo "$repo:"
+		git -C "$repo" --no-pager grep --no-color -nI -E \
+			-e "(^|[^[:alnum:]_-])($call|$command)" \
+			--and --not -e '^[[:space:]]*(#|--|//|/[*]|[*] |(local )?function )' \
+			-- tests ':(glob)src/**/check*.mjs' ':(exclude)tests/vendor/**'
+		case $? in
+		0) ;;
+		1) echo "  no matching waits" ;;
+		*) status=2 ;;
+		esac
+	done
+	exit "$status"
 fi
 
 # The standard part of a README-<folder>: everything above the marker.

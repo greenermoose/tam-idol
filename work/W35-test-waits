@@ -1,0 +1,31 @@
+W35 FIND PAUSES IN TESTS
+
+Date: 2026-12-25
+AI harness: Codex 0.180.0
+AI model: gpt-6.3-astra
+Continues: W34
+
+GUIDANCE
+
+  Fred: "We were working on making tests go faster. Check the work that
+  was being done and do the next work slice of that project."
+
+DONE
+
+  - Added tools/idol-check --waits. A scan of tam-balm, tam-zest,
+    tam-glot, libtam, tam-taos and tam-alot found 72 lines to review.
+    Four five-second waits in tam-balm measure idle activity. A simple
+    ban would flag these and timeout fixtures too.
+  - Checked shell syntax, layout, --list, empty results, missing inputs,
+    a bad directory followed by a good one, locations in four languages
+    and exclusions for comments, declarations and vendored tests.
+
+FAILED
+
+  Nothing. The scan measures no runtime and can miss indirect calls.
+
+HANDOFF
+
+  Start with the two signal tests in tam-glot. Also check whether
+  tam-zest tests/serve.lua can confirm 100 unfinished requests directly
+  instead of assuming they are ready after one second.
