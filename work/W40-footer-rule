@@ -1,0 +1,21 @@
+W40   footer rule (1.16.0)
+
+Date: 2026-12-27
+Branch: dev
+Version: 1.16.0
+AI harness: Claude Code 2.1.358
+AI model: claude-sonnet-5-6
+
+GUIDANCE
+
+  "Make this footer layout the rule for all terminal programs"
+  "y should just sync to dev branches in tam-knox without requiring
+  answering a Yes No question. Where Yes No is required (for main
+  branches), allow Tab or arrow keys to toggle between Yes and No."
+
+DONE
+
+  - keys/keybindings.md: keys at the left of the bottom row, name and
+    version at the right, state between; Tab and arrows in questions.
+  - tam-knox, tam-file, tam-view and tam-edit follow it. tam-clif and
+    tam-dump draw their own bottom rows and do not yet.

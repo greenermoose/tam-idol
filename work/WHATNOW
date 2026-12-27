@@ -8,6 +8,9 @@ Updated: 2026-12-27, with W38
 
 STATE
 
+  1.16.0 on dev (W40): one footer layout, keys at the left and name and
+  version at the right. Not yet tried by Fred.
+
   W38 (1.14.1). g always means the guide: plain g, Ctrl+G where letters
   are typed, Meta+G everywhere on the desktop (not built yet). Plain q
   quits. G, h and l do not move; j and k do. tam-dump and tam-clif still use g for something else.

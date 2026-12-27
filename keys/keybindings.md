@@ -425,7 +425,8 @@ supports **both** non-conflicting styles:
 
 ## Terminal interface rules
 
-Fred approved these on 2026-12-26 with the design of the shared terminal
+Fred approved these on 2026-12-26, and changed the bottom row and questions
+on 2026-12-27. They came with the design of the shared terminal
 interface ([libtam P12](https://github.com/greenermoose/libtam/blob/dev/plans/P12-terminal-interface.md)).
 They apply to the lists, views, menus and prompts of Tamlinux terminal
 programs, as each program moves to the shared library.
@@ -433,9 +434,12 @@ programs, as each program moves to the shared library.
 ### Screen and color
 
 - One title row: program name, then the location or tabs.
-- One bottom row: state on the left, hints and version on the right.
-  Prompts, questions and errors take this row. The hints begin
-  `g Help` and `q Quit`; the guide holds the rest.
+- One bottom row: key hints at the left edge, the program's name and
+  version (`tam-file v0.3.11`) at the right edge, and state after the
+  hints. Prompts, questions and errors take this row. The hints begin
+  `g Guide` and `q Quit`, or `Ctrl+G Guide` and `Ctrl+Q Quit` where
+  letters are typed text; the guide holds the rest. In a narrow window
+  the name goes first, then hints from the last one.
 - Panes are divided by one line. Boxes are only for menus and help.
 - The focused pane's current row is reverse video with `>`; other panes
   show `>` only. Marked rows have `*`. Color is never the only sign.
@@ -490,6 +494,7 @@ not built yet. A bare console has no `Meta`; `g` and `Ctrl+G` serve there.
   paste, undo, redo, `Ctrl+K`, history on `Up` and `Down`, completion on
   `Tab`.
 - A question takes `y`, `n`, `Enter` for the marked answer, or `Escape`.
+  `Tab` and the arrows move the mark between Yes and No.
   Where data can be lost or mail sent, `No` is marked. Pasted text never
   answers a question.
 
