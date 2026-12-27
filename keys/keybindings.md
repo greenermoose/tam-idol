@@ -31,7 +31,9 @@ records the design research.
   meaning. Likewise a plain `q` quits or goes back, and `Ctrl+Q` does
   where letters are typed.
 - **Our own keys, not Vim's.** Choose the key a new user would guess.
-  Vim habits such as `g g` are no reason for a binding.
+  Vim habits are no reason for a binding: `g g`, `G`, `h` and `l` do not
+  move. `j` and `k` do, beside `Down` and `Up`, because they move through
+  a list without leaving the letter keys.
 - **Three-physical-key ceiling.** No default keyboard chord requires more
   than two modifier keys plus one primary key (including any `Shift`
   needed to type a symbol; see [keybinding usability plan](https://github.com/greenermoose/tamlinux/blob/dev/plans/P14-keybinding-usability.md)).

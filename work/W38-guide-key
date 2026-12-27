@@ -1,4 +1,4 @@
-W38 g ALWAYS MEANS THE GUIDE (1.14.0)
+W38 g ALWAYS MEANS THE GUIDE (1.14.0, 1.14.1)
 
 Date: 2026-12-27
 AI harness: Claude Code 2.1.358
@@ -13,13 +13,15 @@ GUIDANCE
   plain g, do that. If we need to add a modifier key (such as when plain
   g would type a "g") then do Ctrl + G. Meta + G should be a universal
   "get guide" key that works everywhere."
+  Fred, on the other Vim keys: "drop G, h and l, keep j and k"
 
 DONE
 
   - keys/keybindings.md: the rule in the principles, the Ctrl map, the
     read-only keys, the terminal interface rules, and Meta+G reserved for
     the desktop.
-  - libtam 0.47.0 and tam-file 0.3.7 follow it.
+  - 1.14.1: G, h and l are not movement keys; j and k are.
+  - libtam 0.47.0 and tam-file 0.3.8 follow it.
 
 FAILED
 
@@ -27,6 +29,6 @@ FAILED
 
 HANDOFF
 
-  Still to change: tam-dump (g goes to an offset), tam-clif (g goes to
-  the first message), and Meta+G in the desktop. The checker does not
+  Still to change: tam-dump (g goes to an offset), tam-clif (g and G go
+  to the first and last message), and Meta+G in the desktop. The checker does not
   look for another meaning of g.

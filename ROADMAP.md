@@ -4,7 +4,7 @@
 layout, folder READMEs, keybinding rules, coding standards, roadmap format, and
 `tools/idol-check`.
 
-- **Current version:** `1.14.0` (branch `dev`)
+- **Current version:** `1.14.1` (branch `dev`)
 - **Progress:** All 4 phases done. Later versions are described below the phases.
 - **Versioning:** `VERSION` is the version of the standard; minor adds to
   or changes the standard, patch fixes wording or `tools/idol-check`
@@ -104,6 +104,7 @@ Tamlinux 0.9 slice NB05. Fred chooses the exceptions.
 
 | Version | Milestone | Status |
 | --- | --- | --- |
+| **1.14.1** | `G`, `h` and `l` are not movement keys; `j` and `k` are | Done (2026-12-27) |
 | **1.14.0** | `g` always means the guide: plain `g`, `Ctrl+G` where letters are typed, `Meta+G` everywhere on the desktop; plain `q` quits | Done (2026-12-27) |
 | **1.13.0** | Record the key exceptions Fred approved | Done (2026-12-26) |
 | **1.12.0** | State the terminal interface rules and check key files and banned keys (`tools/check-keys.lua`) | Done (2026-12-26) |
