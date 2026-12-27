@@ -371,6 +371,50 @@ conflicting site.
 | `unknown-variable` | `template` references a variable outside `${date}`, `${time}` |
 | `limit-exceeded` | File, ID, title, token, step count, or body exceeds its bound, or contains NUL |
 
+## Key files
+
+Key files are the plain way to change keys. Action files, above, stay for
+macros and everything else.
+
+A program reads them once when it starts, between its built-in keys and
+the action files:
+
+1. `<prefix>/share/tamlinux/keys/<name>.keys`, shipped;
+2. `$XDG_CONFIG_HOME/tamlinux/keys/<name>.keys`, yours, read after it.
+
+`<name>` is the program's name. A program with no file of its own reads
+`standard`.
+
+```text
+include standard
+bind any F5 update
+unbind any Ctrl+U
+bind tam-file.browser F6 sort
+```
+
+- `include NAME` reads the shipped and then your `NAME.keys`, as if written
+  at that spot. A file of your own for a program gets the standard keys
+  only if it includes them.
+- `bind PROGRAM KEY COMMAND` and `unbind PROGRAM KEY`. `PROGRAM` is `any`
+  or a program name; `PROGRAM.view` names one view. Lines for other
+  programs are ignored.
+- **The last definition of a key wins.** No `replace` is needed.
+- Your key for a whole program also takes that key from its views.
+  Shipped lines do not.
+- A line for `any` naming a command the program lacks is skipped. A line
+  naming the program is an error. `guidance` and `help` are one command,
+  as are `execute` and `commands`.
+- A bad line is reported with its file and line, and the whole set of key
+  files is refused: a reload keeps the old keys, a launch uses the
+  built-in ones.
+- Key files hold single keys, not sequences. `version 1` is optional.
+
+**Reload.** A running program reads its files again when told:
+`tam-keys reload [PROGRAM]`, or "Reload keys" in its commands. The signal
+is a file named for the program, or `all`, written in
+`$XDG_RUNTIME_DIR/tamlinux/keys-reload/`, which programs watch. No timers,
+daemon or process signals.
+
 ## Shared fixtures
 
 Normative valid and invalid fixtures live in `keys/fixtures/`:
