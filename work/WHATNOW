@@ -3,10 +3,14 @@ WHATNOW
 What tam-idol is doing now and what comes next. Read this first; revise
 it at the end of every session (work/README-work).
 
-Updated: 2026-12-26, with W36
+Updated: 2026-12-27, with W38
 
 
 STATE
+
+  W38 (1.14.0). g always means the guide: plain g, Ctrl+G where letters
+  are typed, Meta+G everywhere on the desktop (not built yet). Plain q
+  quits. tam-dump and tam-clif still use g for something else.
 
   W36 (1.11.2). The Makefile template in arch/make-standard.md runs
   without the timer when bit and ffi are missing. 23 repositories have

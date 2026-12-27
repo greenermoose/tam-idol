@@ -25,6 +25,13 @@ records the design research.
   (Cut), `Ctrl+C` (Copy), `Ctrl+V` (Paste), and `Ctrl+G` (Guidance) mean
   the same thing in graphical apps, `tam-last`, `tam-clam`, `tam-edit`,
   `tam-file`, `tam-view`, and `tam`.
+- **`g` always means "guide me".** A plain `g` opens the guide wherever
+  letters are not typed. Where they are, `Ctrl+G` opens it. `Meta+G`
+  opens it everywhere on the desktop. No program gives `g` another
+  meaning. Likewise a plain `q` quits or goes back, and `Ctrl+Q` does
+  where letters are typed.
+- **Our own keys, not Vim's.** Choose the key a new user would guess.
+  Vim habits such as `g g` are no reason for a binding.
 - **Three-physical-key ceiling.** No default keyboard chord requires more
   than two modifier keys plus one primary key (including any `Shift`
   needed to type a symbol; see [keybinding usability plan](https://github.com/greenermoose/tamlinux/blob/dev/plans/P14-keybinding-usability.md)).
@@ -281,7 +288,7 @@ double-acting `Ctrl` codes).
 | `Ctrl+D` | `close` | **D**one | Close current buffer, pane, or tab |
 | `Ctrl+E` | `execute` | **E**xecute | Open named-command palette to search and run any action by name |
 | `Ctrl+F` | `find` | **F**ind | Find in current surface (buffer, page, file list, or `tam-clam` history) |
-| `Ctrl+G` | `guidance` | **G**uidance | Show contextual keybinding guidance / help everywhere |
+| `Ctrl+G` | `guidance` | **G**uidance | Show contextual keybinding guidance / help everywhere; a plain `g` does too where letters are not typed |
 | `Ctrl+K` | `kill-line` | **K**ill line | Discard current line (clears current prompt in `tam-clam`; deletes line in `tam-edit`) |
 | `Ctrl+L` | `clear-screen` | c**L**ear | Clear / redraw screen |
 | `Ctrl+N` | `new` | **N**ew | New file, buffer, or item |
@@ -369,9 +376,10 @@ double-acting `Ctrl` codes).
   - `b` — page up / **b**ack (`page-up`)
   - `/` — find (`find`, alias for `Ctrl+F`)
   - `n` / `Shift+n` (`N`) — next / previous search match (`find-next` / `find-prev`)
+  - `g` — guide (`guidance`, alias for `Ctrl+G`)
   - `q` — quit (`quit`, alias for `Ctrl+Q`)
-  - `tam-file` also quits on `q` (Fred, 2026-12-26), since it types
-    text only in a find, filter or prompt
+  - `g` and `q` work the same in every program that types text only in
+    a find, filter or prompt, such as `tam-file`
 
 ### 4. `TERM=linux` and compact-keyboard `Alt` fallbacks
 
@@ -424,8 +432,8 @@ programs, as each program moves to the shared library.
 
 - One title row: program name, then the location or tabs.
 - One bottom row: state on the left, hints and version on the right.
-  Prompts, questions and errors take this row. `Ctrl+G` holds the rest
-  of the hints.
+  Prompts, questions and errors take this row. The hints begin
+  `g Help` and `q Quit`; the guide holds the rest.
 - Panes are divided by one line. Boxes are only for menus and help.
 - The focused pane's current row is reverse video with `>`; other panes
   show `>` only. Marked rows have `*`. Color is never the only sign.
@@ -448,12 +456,20 @@ programs, as each program moves to the shared library.
 | `Ctrl+F`, `/`, then `n` `N` | find; next and previous |
 | `Tab`, `Shift+Tab` or `Alt+I` | next or previous pane |
 | `Alt+1` to `Alt+0`, `Alt+P` `Alt+N` | choose a tab |
-| `Ctrl+E`, `Ctrl+G` | commands, help |
+| `g`; `Ctrl+G` where `g` is typed text | guide, over whatever is in front; again closes it |
+| `Ctrl+E` | commands |
 | `Escape` | close the overlay, prompt or search; never quits |
-| `q` | leave the view in front; quit from the first one |
+| `q`; `Ctrl+Q` where `q` is typed text | leave the view in front; quit from the first one |
 
 Plain letters act only where no text is being typed. `Alt+[` and `Alt+]`
 are never bound: they begin terminal control sequences.
+
+### The guide key on the desktop
+
+`Meta+G` belongs to the desktop, like every `Meta` key: `tam-pane` and,
+on the console, `tam-balm`. It opens the guide whatever program has the
+keyboard, including programs that are not ours. It is reserved now and
+not built yet. A bare console has no `Meta`; `g` and `Ctrl+G` serve there.
 
 ### Mouse
 

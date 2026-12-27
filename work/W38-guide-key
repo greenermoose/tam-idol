@@ -1,0 +1,32 @@
+W38 g ALWAYS MEANS THE GUIDE (1.14.0)
+
+Date: 2026-12-27
+AI harness: Claude Code 2.1.358
+AI model: claude-opus-5-6
+
+GUIDANCE
+
+  Fred: "yes, make plain g and q the rule. g g should go aay. We're not
+  replicating vim. We're developing our own set of keybindings that is
+  more intuitive."
+  Fred: "g should always mean "get help" or "guide me". If we can do
+  plain g, do that. If we need to add a modifier key (such as when plain
+  g would type a "g") then do Ctrl + G. Meta + G should be a universal
+  "get guide" key that works everywhere."
+
+DONE
+
+  - keys/keybindings.md: the rule in the principles, the Ctrl map, the
+    read-only keys, the terminal interface rules, and Meta+G reserved for
+    the desktop.
+  - libtam 0.47.0 and tam-file 0.3.7 follow it.
+
+FAILED
+
+  - Nothing.
+
+HANDOFF
+
+  Still to change: tam-dump (g goes to an offset), tam-clif (g goes to
+  the first message), and Meta+G in the desktop. The checker does not
+  look for another meaning of g.
