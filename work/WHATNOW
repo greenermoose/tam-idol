@@ -3,10 +3,13 @@ WHATNOW
 What tam-idol is doing now and what comes next. Read this first; revise
 it at the end of every session (work/README-work).
 
-Updated: 2026-12-27, with W38
+Updated: 2026-12-27, with W41
 
 
 STATE
+
+  1.17.0 on dev (W41): the composer stays open when the mouse moves, and
+  PrtSc photographs it. In tam-pane 0.9.11. Not yet tried by Fred.
 
   1.16.0 on dev (W40): one footer layout, keys at the left and name and
   version at the right. Not yet tried by Fred.

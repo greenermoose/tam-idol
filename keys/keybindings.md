@@ -237,6 +237,13 @@ or a context reset occurs. Shared transition fixtures live in
 
 ### Context resets and safety invariants
 
+- **The mouse does not close it:** Moving the mouse while the composer is
+  open changes neither the focused window nor the display. Clicking another
+  window closes the composer.
+- **`PrtSc` photographs it:** Without a modifier, `PrtSc` takes a screenshot
+  at once with the composer in the picture, and the composer stays as it was.
+  It is the one key that does not wait for the opening key. With a modifier
+  it is a chord to confirm.
 - **Context resets:** Focus change, screen lock, keymap change, or
   action-file reload clears `pluripotent`, `building`, and `sequence`
   immediately without firing any action, returning to `idle` (or
