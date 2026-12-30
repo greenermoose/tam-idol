@@ -1,4 +1,4 @@
-#!/usr/bin/env lua
+#!/usr/bin/env lua5.5
 -- Check key bindings against the tam-idol keybinding standard. Read-only.
 --
 --   lua tools/check-keys.lua <repository>       check keys/ and, if the

@@ -1,4 +1,4 @@
-#!/usr/bin/env lua
+#!/usr/bin/env lua5.5
 -- Tests for the summary table of tools/make-timer.lua.
 --   lua tests/check-make-timer.lua        (from anywhere)
 local root = (arg[0]:match("^(.*)/[^/]*$") or ".") .. "/.."

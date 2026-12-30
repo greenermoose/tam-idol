@@ -1,4 +1,4 @@
-#!/usr/bin/env lua
+#!/usr/bin/env lua5.5
 -- Tests for tools/check-keys.lua and its use by tools/idol-check.
 --   lua tests/check-keys.lua        (from anywhere)
 local root = (arg[0]:match("^(.*)/[^/]*$") or ".") .. "/.."
