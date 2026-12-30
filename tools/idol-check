@@ -199,12 +199,18 @@ for repo in "$@"; do
 		gap "has no dev branch"
 	fi
 
-	# Key bindings; tools/check-keys.lua names each finding.
-	if ! command -v lua >/dev/null 2>&1; then
-		gap "cannot check key bindings: lua not found"
-	elif ! found=$(lua5.5 "$idol/tools/check-keys.lua" "$repo" 2>&1); then
-		printf '%s\n' "$found"
-		gaps=$((gaps + 1))
+	# Key bindings and Lua 5.5 interpreter conventions.
+	if ! command -v lua5.5 >/dev/null 2>&1; then
+		gap "cannot check key bindings or lua5.5: lua5.5 not found"
+	else
+		if ! found=$(lua5.5 "$idol/tools/check-keys.lua" "$repo" 2>&1); then
+			printf '%s\n' "$found"
+			gaps=$((gaps + 1))
+		fi
+		if ! found=$(lua5.5 "$idol/tools/check-lua55.lua" "$repo" 2>&1); then
+			printf '%s\n' "$found"
+			gaps=$((gaps + 1))
+		fi
 	fi
 
 	if [ "$gaps" -eq 0 ]; then
