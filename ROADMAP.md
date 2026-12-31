@@ -10,6 +10,12 @@ layout, folder READMEs, keybinding rules, coding standards, roadmap format, and
   or changes the standard, patch fixes wording or `tools/idol-check`
   without changing what a repository must have.
 
+## Proposals awaiting confirmation
+
+- [P06 — Workshop handoff](plans/P06-workshop-handoff.md). Try the
+  tam-file approach in a second component and review both pilots with Fred
+  before changing the standard.
+
 ## Phase summary
 
 | Phase | Versions | Goal | Plan | Status |

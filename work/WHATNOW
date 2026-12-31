@@ -3,10 +3,13 @@ WHATNOW
 What tam-idol is doing now and what comes next. Read this first; revise
 it at the end of every session (work/README-work).
 
-Updated: 2026-12-29, with W42
+Updated: 2026-12-29, with W43
 
 
 STATE
+
+  W43 filed plans/P06-workshop-handoff.md. Try the tam-file workflow
+  in a second component and get Fred’s confirmation before adoption.
 
   1.17.1 on dev (W42): make-timer.lua takes a stage name of any length.
   All 27 copies are the same.

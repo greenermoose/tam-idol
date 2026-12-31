@@ -1,0 +1,25 @@
+W43 WORKSHOP HANDOFF PROPOSAL
+
+Date: 2026-12-30
+AI harness: Codex 0.180.0
+AI model: gpt-6.3-astra
+Commits: this one
+
+GUIDANCE
+
+  Fred: "File that recommendation in tam-idol so we can standardize it
+  after confirmation."
+
+DONE
+
+  - Filed P06 and linked it from the roadmap and the plan list.
+  - Kept the standard, templates and checker unchanged.
+
+FAILED
+
+  Nothing.
+
+HANDOFF
+
+  Record how handing off tam-file P07 goes. Repeat the trial in a
+  second component and bring the results to Fred before adoption.
