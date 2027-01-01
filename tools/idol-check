@@ -199,6 +199,12 @@ for repo in "$@"; do
 		gap "has no dev branch"
 	fi
 
+	# A program that takes the keyboard has a Guide.
+	if git -C "$repo" grep -qE 'atom_(win|layer)_(panel_|popup_)?add|tam_tty_raw' -- 'src/*.c' 2>/dev/null &&
+		! git -C "$repo" grep -qE 'atom_guide_|tam_tui_(use|help)|lock_guide_lines|guidance|SHOW_HELP' -- 'src/*.c'; then
+		gap "interactive, but no Guide (keys/keybindings.md, What a Guide is)"
+	fi
+
 	# Key bindings and Lua 5.5 interpreter conventions.
 	if ! command -v lua5.5 >/dev/null 2>&1; then
 		gap "cannot check key bindings or lua5.5: lua5.5 not found"

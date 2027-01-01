@@ -112,6 +112,7 @@ Tamlinux 0.9 slice NB05. Fred chooses the exceptions.
 | --- | --- | --- |
 | **1.14.1** | `G`, `h` and `l` are not movement keys; `j` and `k` are | Done (2026-12-27) |
 | **1.14.0** | `g` always means the guide: plain `g`, `Ctrl+G` where letters are typed, `Meta+G` everywhere on the desktop; plain `q` quits | Done (2026-12-27) |
+| **1.18.0** | State what a Guide is and check that interactive programs have one | Done (2027-01-01) |
 | **1.13.0** | Record the key exceptions Fred approved | Done (2026-12-26) |
 | **1.12.0** | State the terminal interface rules and check key files and banned keys (`tools/check-keys.lua`) | Done (2026-12-26) |
 

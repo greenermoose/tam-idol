@@ -480,9 +480,28 @@ are never bound: they begin terminal control sequences.
 ### The guide key on the desktop
 
 `Meta+G` belongs to the desktop, like every `Meta` key: `tam-pane` and,
-on the console, `tam-balm`. It opens the guide whatever program has the
-keyboard, including programs that are not ours. It is reserved now and
-not built yet. A bare console has no `Meta`; `g` and `Ctrl+G` serve there.
+on the console, `tam-balm`. A window or terminal program that takes part
+opens its own Guide; otherwise the desktop or the host opens its own, and
+a program that is not ours is sent no key. A locked cover does not answer
+`Meta+G`. A bare console has no `Meta`; `g` and `Ctrl+G` serve there.
+
+### What a Guide is
+
+Every interactive program has one, drawn by `libtam-tui` in a terminal
+and `atom_guide_open` in a window, not by code of its own.
+
+- It goes over whatever is in front and changes nothing under it. Closing
+  it gives back the prompt, dialog, focus and typed text as they were.
+- Its header says "Guide", the task in hand, the program and its version,
+  and has a close X.
+- It teaches before it lists: a sentence or two on the task, then the keys
+  in use, as rebound by the user. Choosing an entry runs nothing; `Ctrl+E`
+  is the command menu.
+- `/` or `Ctrl+F` searches it. `Enter` reads the program's offline User
+  Guide page inside it. `Escape` goes back one step; `q`, `g`, `Ctrl+G` or
+  the X close it.
+- A lock or password surface keeps its Guide to itself: no offline page,
+  no file read and no program started.
 
 ### Mouse
 
